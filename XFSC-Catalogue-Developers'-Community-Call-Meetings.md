@@ -1,0 +1,920 @@
+# 2025-04-24
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+    * no new members
+  * Open issues (in progress)
+    * no updates
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+    * no new issues
+  * Merge Requests
+    * no new merge requests
+  * AOB
+    * Migration of Repository will take place soon (probably end of next week - 15.05 or 16.05.)
+    * No possibility right now to give Lucas Schnebele Developer rights, since certain requirements (such as active work on the repository in the past) need to be fulfilled
+    * We will postpone the demo from Benedikt to the next meeting, since this weeks meeting did not have too many participants 
+
+# 2025-04-10
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+    * no new members
+  * Open issues (in progress)
+    * #257
+      * Waiting for feedback of Robert Schubert
+    * #260
+      * Fixed by !347
+    * #242
+      * Changing the database to a triple store solves this problem
+      * Work in progress by Benedikt Arnold in the Datenraum Kultur
+      * Do we want a merge request with these changes?
+        * Query Language would change from OpenCypher to SPARQL-star
+        * Another possibility would be to offer both solutions
+      * Benedikt will demonstrate the implementation in a future meeting and show how to set it up
+        * Then we can discuss further steps
+          * What needs to be changed
+          * Do the changes solve the existing issues?
+          * Do we need two separate solutions, or is it feasible to completely switch?
+
+    New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+    * #261
+      * Denis can investigate, but it should be fixed by re-installing the catalogue
+  * Merge Requests
+    * !347
+      * approved by Paul Moosmann
+* AOB
+  * Gaia-X Hackathon proposal (deadline 2025-04-18)
+    * Input from @langec (I'll join today's call around 13:30, didn't manage to talk to @gristow during Hannover Messe):
+      * today, please set up a document (e.g., in this repository) for the proposal. Outline:
+        * Hack session name: Upgrading the XFSC Federated Catalogue to the Loire release (Ontology, Credentials, Signatures)
+        * Summary:
+          * What is the XFSC Catalogue? – The [Federated Catalogue](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service) of [XFSC (Eclipse Cross Federation Services Components)](https://projects.eclipse.org/projects/technology.xfsc) is the Gaia-X Federated Catalogue implementation with the most comprehensive support for validating credentials against schemas and querying the graph structure of claims in credentials. It is used, among others, in the [Gaia-X 4 Future Mobility lighthouse project](https://www.gaia-x4futuremobility.de/) and serves as a foundation of [Simpl-Open](https://simpl-programme.ec.europa.eu/), thus will play a key role the upcoming Common European Data Spaces.
+          * What is the problem? – The XFSC Catalogue has so far been compatible with the Gaia-X Tagus release. Its developers' community has assessed and understood [what needs to be done to upgrade it to Loire](https://gitlab.eclipse.org/groups/eclipse/xfsc/cat/-/epics/6). Loire changes that impact the XFSC Catalogue include renamed concepts and new standards/formats for credentials and signatures.
+          * What needs to be done? – Some of these changes require a deep re-engineering of parts of the Catalogue, including the credential verification pipeline, the database schema and the API endpoints. (maybe one more sentence, which is more precise.)
+        * Knowledge required for the audience to participate (not each participant will have to understand everything, but the participants as a whole should have this knowledge):
+          * familiarity with the [Gaia-X Ontology](https://w3id.org/gaia-x/)
+            * (Take Ontology from Gaia-X registry? When there are questions in the direction of the Gaia-X Lab Yassir Sellami is the new contact person)
+          * familiarity with the [Verifiable Credentials Data Model v2.0](https://www.w3.org/TR/vc-data-model-2.0/)
+          * Enterprise-style Java software development
+          * Knowledge of JWT
+          * … (please add further, more precise technical skills)
+          * While part of the team will do the main implementation, further support is needed to provide test cases.
+        * Name, picture and short resume of the hack leaders
+          * Paul? (Please highlight your XFSC, Gaia-X Ontology, and Future Mobility experience)
+          * Lucas?
+          * Who else will be present? Gerald?
+        * Contact information (won't be published)
+          * @moosmannp can you serve as the main contact?
+  * @langec on holiday on 2025-04-24 and 2025-05-08; @moosmannp will host meeting
+  * Benedikt will create an Eclipse Account and then Paul will talk to Lauresha to grant Benedikt and Lucas Developer Roles in this Repository
+
+# 2025-03-27
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * #257
+    * #260
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+  * Merge Requests
+* AOB
+  * [Loire compatibility](https://gitlab.eclipse.org/groups/eclipse/xfsc/cat/-/epics/6) as a contribution to Gaia-X Hackathon at [Tech-X (13/14 May 2025)](https://gaia-x.eu/event/market-x-expo-tech-x-hackathon-8/). [Call for Hackathon sessions](https://gitlab.com/gaia-x/gaia-x-community/gx-hackathon/tech-x-2025-and-hackathon-8/-/wikis/Call-for-Proposal---Presentations-&-Hacks).
+    * Scope: [Loire](https://gitlab.eclipse.org/groups/eclipse/xfsc/cat/-/epics/6) and further issues of Gaia-X significance, including #257
+    * Team
+      * Lucas Schnebele (Software AG) would be available as a developer and will [get on board](https://eclipse-xfsc.github.io/landingpage/developer-guide/on-boarding/)
+      * @schuberr (msg) interested; @langec will clarify availability/capacity
+      * @dsukhoroslov in principle available but limited capacity
+    * Who will attend Tech-X? @gristow @moosmannp (both not capable of doing the deep development for this task)
+    * Proposal
+      * We need to design our hackathon task in such a way that interested, technically skilled people can join and will be able to effectively do part of the job. (Requirement: specify knowledge required for the audience to participate)
+        * Enterprise Java
+        * Latest Gaia-X specs (Loire) and their underlying standards ([pointers are here](https://gitlab.eclipse.org/groups/eclipse/xfsc/cat/-/epics/6))
+      * Most of the work needs to be done on the hackathon days. To be clarified: can we have remote participants like in previous years (Lucas would be remote)
+      * We need to explain that the XFSC Catalogue is relevant (or even critical) for multiple Gaia-X projects, which require Loire compliance.
+    * @gristow and @langec will talk during Hannover Messe next week
+
+# 2025-03-13
+
+* Roadmap of [FACIS (Federation Architecture for Composed Infrastructure Services)](https://facis.eu/), and the role of the XFSC Catalogue in it – @laureshamemeti, Andreas Weiss (eco Association of the Internet Industry, who also led the GXFS project, from which XFSC emerged) (15 minutes)
+  * [Slides](uploads/7c8b5763102ff2ccd4be241216301ed9/20250226_eco-FACIS-8ra-Overview_Structura-X_Community.pdf)
+  * Cloud-to-edge continuum
+  * Workloads; technical resource provisioning
+  * Part of IPCEI-CIS / 8ra (pronounced "Ora") initiative
+  * Compare mobile roaming. At this point, there is no counterpart for smart/autonomous driving services. This requires SLAs.
+  * Digital contracts are JSON-LD, but not Linked Data (no references to external, dynamic resources), but self-contained.
+  * Call to the Catalogue community for requirements/scenarios for industrial deployment (i.e., concrete Federated Architecture Patterns (FAPs)). Workshops will be set up and announced. Implementation may be tendered.
+  * Consent manager / data exchange without data spaces are part of the concept, with, e.g., healthcare in mind.
+  * What are our current issues with the Catalouge
+  * For FACIS, the graph database (e.g., Neo4j) is considered important.
+  * FACIS will require a certain level of abstraction. E.g., compliance with Gaia-X (cf. eclipse/xfsc/cat&amp;6) is one possibility but not strictly required.
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * #260 discussion request
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+  * Merge Requests
+* AOB
+  * In the course of FACIS (see above), the XFSC repositories will be migrated from Eclipse GitLab to GitHub. In any case, we'll remain in the Eclipse Foundation.
+  * @gristow suggested Loire compatibility as a contribution to Gaia-X Hackathon at [Tech-X (13/14 May 2025)](https://gaia-x.eu/event/market-x-expo-tech-x-hackathon-8/). Call for Hackathon sessions to be opened soon.
+
+# 2025-02-27
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+    * #260: Both the private and public keys should be stored in the XFSC project and generated using the provided command line. In addition, the public key must be placed in the DID document repository so it can be accessed to validate the signed SD when required. Merge Requests
+  * Merge Requests
+    * !346 to address #253 approved and merged
+* AOB
+  * FACIS project introduction in next meeting; see 2025-03-13 agenda above
+  * [Simpl](https://simpl-programme.ec.europa.eu/) and its [fork of the Catalogue](https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/)
+    * @langec learned from Eviden (leading the Simpl implementation contract) that the European Commission is planning to discuss in 2025-Q1 how to contribute back to the underlying projects. The videos of [the 2025-01-30 Simpl annual event](https://simplannualevent.uevent.eu/#tabct-simpl-annual-community-event) address this vaguely, speaking of an "open source governance" ([direct link](https://vimeo.com/1051191140?share=copy#t=29597.978)).
+  * core team submitted paper for Extended Semantic Web Conference, ["in-use" track](https://2025.eswc-conferences.org/call-for-papers-in-use-track/). [pre-print of paper-under-review accessible on arXiv](https://arxiv.org/abs/2501.14473) – submission was rejected; the authors' team is discussing where to resubmit
+
+# 2025-02-13
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+    * Szymon Truszczyński, Valerii Kalashnikov (T-Systems, Simpl – working on the Catalogue there), experienced back-end developers
+  * Open issues (in progress)
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+  * Merge Requests
+* AOB
+  * [Simpl](https://simpl-programme.ec.europa.eu/) and its \[fork of the Catalogue\] (https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/) (developed over the past year)
+    * focus: Storage and Validation of Self-Descriptions against custom shapes and ontology
+    * current maturity: PoC
+    * Keycloak was removed because there's an external gateway to protect the application. Therefore, the user management endpoints are not currently in use.
+    * Replaced integration tests with unit tests to speed up pipeline execution.
+    * Spring Boot updated to latest version (was not too difficult)
+    * Discussion on signatures and compatibility with signer tools
+    * Merging back and forth?
+      * Simpl fork started around May 2024 with the then latest version of XFSC; no further merges
+      * Currently, there are probably (too?) many conflicts.
+    * How to contribute to XFSC? See https://eclipse-xfsc.github.io/landingpage/
+      * Discussion on management level will help; @langec will approach Eviden (leading the Simpl implementation contract)
+      * @langec will discuss with @laureshamemeti whether there is a lower threshold to contribution (as a contributor, you'll have to work on a fork).
+  * branching model
+    * current code base should support both Gaia-X releases, Tagus and [Loire](https://gitlab.eclipse.org/groups/eclipse/xfsc/cat/-/epics/6) ← note [the up-to-date information from today's Gaia-X OSS Community](https://gitlab.com/gaia-x/gaia-x-community/open-source-community/-/blob/main/minutes_weekly_meeting/2025/20250213_meeting_notes.md?ref_type=heads#gaia-x-loire-demonstration)
+    * different endpoints (with different names and/or release names/numbers) in the same codebase
+    * goals
+      * no distraction of development focus
+      * can keep old and new credentials in the same catalogue instance
+  * core team submitted paper for Extended Semantic Web Conference, ["in-use" track](https://2025.eswc-conferences.org/call-for-papers-in-use-track/). [pre-print of paper-under-review accessible on arXiv](https://arxiv.org/abs/2501.14473) – final reviews expected end of February
+
+# 2025-01-30
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * discussed #253
+    * [DSSC Toolbox](https://dssc.eu/page/toolbox) #256 – today's audience was not prepared to work on this; @langec will do another round offline with @moosmannp
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+    * The catalogue apparently doesn't contain the current "gx" Shacl shapes from the registry. We should update the SHACL shapes and also look into #203 again
+  * Merge Requests
+  * !345 to address #258 approved and merged
+* AOB
+  * discuss strategy re. approaching [Simpl](https://simpl-programme.ec.europa.eu/).
+    * [BTW there's a public Simpl event going on today](https://simpl-programme.ec.europa.eu/event/simpl-annual-event), which includes a demo of the first Simpl-Open MVP
+    * They forked our project. MRs are open, issues are in a separate, closed (?) system, looks like Jira. @langec's initial assessment of the MRs:
+      * some Simpl-specific fixes, e.g., adaptation to Simpl-specific dependencies or dependents
+        * e.g., they removed Keycloak: multiple MRs [1](https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/merge_requests/44), [2](https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/merge_requests/45), [3](https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/merge_requests/49)
+      * some nice features we should merge back, e.g., https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/merge_requests/2/diffs
+        * Issues are apparently in a separate, non-public Jira issue tracker
+    * It's in our interest to get in touch with them; everyone can ask for access to their repo with the justification "we are contributors to the original Eclipse XFSC Federated Catalogue project from which this was forked, and we'd like to get in touch with its developers" (worked for me @langec)
+    * Does anyone know the developers (please check who committed there)? – We would prefer them to engage here, otherwise the future of the XFSC Catalogue won't sustain.
+      * Valerii Kalashnikov and Szymon Truszczyński are the main committers so far; both work with T-Systems (different units than @dsukhoroslov) – @dsukhoroslov will put @langec in touch with them.
+  * core team submitted paper for Extended Semantic Web Conference, ["in-use" track](https://2025.eswc-conferences.org/call-for-papers-in-use-track/). We'll involve the community during the review process for feedback.
+    * [pre-print of paper-under-review accessible on arXiv](https://arxiv.org/abs/2501.14473)
+    * We've received the initial reviews (without scores) – just very few requests for clarification to which we could respond right now. No particular help from the community required; first author Benedikt Arnold will take care.
+
+# 2025-01-16
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * #245 #249
+      * closed through !343
+    * #247
+      * closed through !344
+    * #253
+      * will move forward as suggested by Denis
+        * create Tagus branch, main branch will be used for work related to Loire
+    * #255
+      * Denis will have a look
+    * [DSSC Toolbox](https://dssc.eu/page/toolbox) #256
+      * it would be greatly apreciated, if everyone takes a look at the two files linked in #256 and adds comments
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+    * #258
+      * We should change default config to only expose necessary endpoints. Afterwards we should create a new release
+    * The catalogue apparently doesn't contain the current "gx" Shacl shapes from the registry. We should update the SHACL shapes and also look into #203 again
+  * Merge Requests
+    * !343 and !344 merged
+* AOB
+  * discuss strategy re. approaching [Simpl](https://simpl-programme.ec.europa.eu/).
+    * They forked our project. MRs are open, issues are in a separate, closed (?) system, looks like Jira. @langec's initial assessment of the MRs:
+      * some Simpl-specific fixes, e.g., adaptation to Simpl-specific dependencies or dependents
+      * some nice features we should merge back, e.g., https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/merge_requests/2/diffs
+    * It's in our interest to get in touch with them; everyone can ask for access to their repo with the justification "we are contributors to the original Eclipse XFSC Federated Catalogue project from which this was forked, and we'd like to get in touch with its developers" (worked for me @langec)
+    * Does anyone know the developers (please check who committed there)? – We would prefer them to engage here, otherwise the future of the XFSC Catalogue won't sustain.
+    * Please discuss strategy to approach them, e.g., sending them an Issue.
+  * core team submitted paper for Extended Semantic Web Conference, ["in-use" track](https://2025.eswc-conferences.org/call-for-papers-in-use-track/). We'll involve the community during the review process for feedback.
+
+# 2024-12-19
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+    * Gradiant
+      * Working on SSI in context of a project called Trusted
+        * currently in the assessment phase
+      * Met me (Paul) at XFSC Workshop, and sent a follow-up mail
+        * Mail will be resend
+  * Open issues (in progress)
+    * #257 Added a comment regarding the necessary changes to the issue
+      * Regarding merging of VCs: Denis already tried to implement something a while back, he will open a branch to further work on it (might take a while, though)
+      * Regarding having different credential Subject IDs inside a VP
+        * Paul will one issue, that should be discussed next time in a (hopefully) larger round
+    * [DSSC Toolbox](https://dssc.eu/page/toolbox) #256 → @langec will prepare something for next call
+      * Not prepared yet, self-assessment for DSSC Toolbox can be found [here](https://dssc.eu/download/attachments/444792833/Toolbox%20-%20Self-assessment%20v0.2.xlsx)
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+  * Merge Requests
+* AOB
+  * core team working on paper for Extended Semantic Web Conference, ["in-use" track](https://2025.eswc-conferences.org/call-for-papers-in-use-track/).
+    * Nearly done, will be submitted today
+
+# 2024-12-05
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * [DSSC Toolbox](https://dssc.eu/page/toolbox) #256 → @langec will prepare something for next call
+    * https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/issues/242#note_2934957
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+    * In discussion of #257, we closed the old issue #173
+    * via Kai Meinke / Hossein Rafieekhah: working credentials? (offline email thread "Assistance Needed: Error Encountered While Saving Data in the Catalogue")
+      * @rafieekhah thanks for sharing your credentials (coming from Pontus-X) – so far, @moosmannp was not able to reproduce the issue you've had but encountered different problems. To have this properly addressed by the XFSC Catalogue community, could you please open an issue _here_ and join our next call? (See below for the date.) Then, we'll be able to discuss it using our regular process (see the structure of these minutes).
+      * related request by Kai Meinke:
+        1. "Could the XFSC or catalogue team please provide a working example for a Gaia-X service credential you have been able to integrate in the catalogue and that can be verified against the GXDCH?"
+           - to be investigated. As per !328, !330, etc., we recall that we did implement compatibility with Gaia-X Tagus – @jxhn do you recall the right MR. Gaia-X Loire is a new open issue (#255)
+        2. "To which reference environment for a catalogue should we point there interested parties? Can you give me an official URL that can be shared with external stakeholders?"
+           - we'll find out. We, as the XFSC Eclipse project, don't have the resources to deploy a reference instance, but we'll ask in the community who has a deployed instance. @moosmannp will ask :smile:
+           - via @ahemid: Fraunhofer FIT has an up-to-date instance in the scope of Datenraum Kultur, where the port can be opened on request
+  * Merge Requests
+    * !342 fixing #250 merged
+* AOB
+  * Pipelines are failing, as no workers are available any more (see, e.g., [this job not working](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/jobs/460884)) – @laureshamemeti will check whether this is the case for all of XFSC, whether we need to check anything with the Eclipse Foundation, whether new funding is needed, …?
+  * Gaia-X Hub DE Expo last week – no video recording, but well covered [on LinkedIn](https://www.linkedin.com/company/gaia-x-hub-germany/?originalSubdomain=de). Good spirit about "getting things done".
+  * @moosmannp demoed Catalogue to Gaia-X Hub ES last week (last XFSC Tech Workshop funded by the GXFS project). General functionality, then also using an XFSC Catalogue instance deployed by smartSense (incl. CES) with Orchestration Engine (formerly known as Workflow Engine)
+  * core team working on paper for Extended Semantic Web Conference, ["in-use" track](https://2025.eswc-conferences.org/call-for-papers-in-use-track/). @langec will do a full review soon, might reach out to individual people in the community?
+  * next call on 2024-12-19 – @langec will renew series, first call in 2025 likely on 16 January.
+
+# 2024-11-21
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * #246 closed as !341 was merged
+    * #248 closed
+    * #237 closed
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+    * #251 → &amp;6 Loire release (incl. #252, #253, #254, #255)
+    * #250 in progress
+    * #249 in progress
+  * Merge Requests
+* AOB
+  * review of Gaia-X Summit: there were technical sessions, but they were still quite high-level
+  * Gaia-X Hub DE Expo next week – @langec to check whether there will be video recording
+  * @moosmannp will demo Catalogue to Hub ES next week (GXFS Tech Workshop)
+  * [DSSC Toolbox](https://dssc.eu/page/toolbox) #256
+  * core team working on paper for Extended Semantic Web Conference, ["in-use" track](https://2025.eswc-conferences.org/call-for-papers-in-use-track/)
+
+# 2024-11-07
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * #240 No update right now
+    * #237 No update right now
+    * #242 Robert will remind Lena to comment on this issue
+    * #244 Paul will ask Ahmad to add provided information to the documentation
+    * #246 fixed by MR !341
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+    * #248 No update this week, but Oliver is looking into it
+  * Merge Requests
+    * !340 Merged, solves #239
+    * !341 merged
+* AOB
+  * LOIRE Release: What does this mean for the catalogue?
+    * Add new schema files to catalogue (SHACL Shapes, Ontology Files)
+      * They use a new namespace, so we will probably add the new files, instead of updating the existing ones
+    * Signature implementation was changed with LOIRE, this needs to be looked into
+
+# 2024-10-24
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * #241 (closed); see #247 – #247 will be considered in the long-term activities
+    * #235 (closed): Developer Guide was provided
+    * #244 clarification was added
+    * #246 can be fixed by merging !341
+    * #237, #240, #242: requested feedback
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+  * Merge Requests
+    * !340 needs to be reviewed
+    * !341 needs to be merged
+* AOB
+  * @laureshamemeti provided an update about the XFSC Final Tech Workshop- at the Madrid Innovation Lab, the planned agenda for the 1st day and the proposed content for the 2nd day.
+  * A question was raised regarding the insertion of a Verifiable Presentation containing multiple Verifiable Credentials. It was noted that the first and last issuers of these Verifiable Credentials must be the same; otherwise, it will not function properly.
+
+# 2024-10-10
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * #239 is being addressed by !340 but needs further work
+    * #241 will be addressed by Keycloak upgrade ( #247)
+    * #243: further testing
+    * #244: requested clarification
+    * #242, #237, #246: requested feedback
+    * #240 requires input from project partner
+    * #234 fixed by !339 ? (Requested confirmation)
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+  * Merge Requests
+    * !340 (see #239 above)
+* AOB
+  * Compatibility between Gaia-X (as implemented here, in the XFSC Catalogue) and IDS (International Data Spaces, where Sovereign Data Exchange is implemented using Connectors, of which https://github.com/eclipse-edc/Connector/ is one)?
+    * A specific connection between the EDC and the XFSC Catalogue is being worked on, by @kbaydoun et al.
+    * On the Data Plane, connectors support multiple cloud storage backends.
+  * https://github.com/orgs/eclipse-xfsc was created by "Eclipse Webmaster Team"; needs clarification.
+
+# 2024-09-26
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * #239: has to do with URL param creation, loop because always the first batch is fetched, @jxhn will check if he has time for this
+    * #243:
+      * @ozell: created in the last meeting, same problem as we have
+      * @jxhn: trust anchor can be set in env vars
+      * @schuberr: root cert needs to be an entity like vSSL
+    * #244: postponed, need @ahemid to discuss
+    * #241: Keycloak update might be sufficient
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+  * Merge Requests
+    * –
+* AOB
+  * –
+
+# 2024-09-12
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * recap of #237 (problem solved?)
+    * discussed #240
+    * #239 → next meeting
+  * New issues
+    * from last meeting's discussion: #241 (length of identifiers)
+    * @ozell continuing the discussion on "Who should sign provider VCs?", arguing with Gaia-X Trust Framework → #243 next time
+    * Implement RDF URI rewriting like the Gaia-X Registry: [query](https://gitlab.com/gaia-x/lab/compliance/gx-compliance/-/blob/development/src/vp-validation/filter/legally-binding-acts-cover-entire-service-offering.filter.ts), [rewriting](https://gitlab.com/gaia-x/lab/compliance/gx-compliance/-/blob/development/src/common/utils/rdf-graph.utils.ts?ref_type=heads#L62) – could this be the answer to #242?
+    * Improve documentation of how to deploy using Helm in Wiki – @ahemid created #244
+  * Merge Requests
+    * Merged !339 (addressing #234)
+* AOB
+  * Tech Deep Dive on Thursday, 26 September 2024, from 15:00 to 16:00 CET
+    * During this live session, **Vincent Kelleher**, Software Developer at Gaia-X, will cover:
+      * How Gaia-X uses LinkML to describe the ontology.
+      * How the LinkML generators work for different output formats (e.g., JSON-LD contexts, SHACL shapes).
+      * The system Gaia-X uses to broadcast the generated outputs.
+      * The importance of the Open Source community for Gaia-X and other public projects.
+      * Join [here](https://d33MvB04.eu1.hubspotlinksstarter.com/Ctc/RK+113/d33MvB04/VVZPmF91qtlWN4j3lncGvZWdW8SvcRS5kMWBmN6G5Tqv7j7nCW5BWSxg6lZ3nXW8q9Bjr6QVQzXN7ZsTB7V8fjSW8QCH-V5GFKyjN575zcpLkvkNW4xpqVr1MGvDYW3R1lFg9dhd8vW1pskrb5CXZCgVJKJfv9cBy53W4BD-Pm15DH-sW90T1d88CvFcfVQVGd_7HKHWgW3Sbp1-7DHM4CVyCLwY2wvTlqV5H6315NLN82W12TRRf2Rbp3vW3zTnBT3VSWVBVVV81Q8WpzfFVKwYXC5733s2W28rTMX4DZ1Y7W96GP6f1d9kjDW4hB6dT95FLlvVLnCV76BfjkfW35d-7517pRbYW8MTntg7skDxXW5w1kVC3n4BYNN5tb0WdVYY13W2q9SkP6lkhdRN1_BQRc3gmnWW1glfKC5dBgqQN2CsPwvCKFlTW6zrf_15629QCW507hND6f5zw8W5WCznc1mGc_VW3mcPhS7w5zKXW8Q5Tkl6hjSPLW3xHGZd6sHZWDVNbKgl2WJJcCW1Mym1P7Z3J_FW4XJJh67GwxLFW5x-0Md5FjQqZW2S1Zqs659YGkVP0pz68LbfL7W22JZQs70sN_xW7d4_Mn8vNJfSW2LxV203sGKzRW8M0gk-2YBZlLW683H2q5Ly6HqW6d0-fZ6tm8CkW9b6kWN8jld0dW5BKYCk8d8T_Yf1YkM1l04)
+
+# 2024-08-29
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * recap of #236 and #232, which were closed meanwhile (problems solved)
+    * discussed #234 (no update meanwhile)
+  * New issues
+  * discussed #237 and #239
+  * closed #238
+  * #240 from Gaia-X 4 AMS (Future Mobility): setting up Catalogue behind _reverse proxy_
+    * @dsukhoroslov is ready to help, has always used a reverse proxy.
+  * Merge Requests
+    * No new merge requests
+* AOB
+  * Who should sign provider VCs? The provider itself (yes), or the same issuer (no, not supported by the Catalogue)? Could that be the problem causing #237?
+
+# 2024-08-01
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+    * A1 Digital on the way of becoming recognized as a Gaia-X Digital Clearing House (Flex4RES, EuProGigant)
+    * Additional Fraunhofer colleagues working on Datenraum Kultur and related projects
+    * YUNEX Traffic (formerly part of Siemens Mobility): Gaia-X 4 ROMS
+    * Additional colleagues from smartSense working on open source contributions for Gaia-X and Catena-X
+    * Posedio (EuProGigant, working on Publishing Connector)
+  * Open issues (in progress)
+    * mismatch between claims in submitted JSON-LD and Neo4J? – please open an issue
+  * New issues
+    * #236 – we tried to clarify it
+  * Merge Requests
+    * No new merge requests
+* AOB
+  * explained relation between SHACL shapes and Neo4J graph database: there is none. Just that any claims are validated against the SHACL shapes before being extracted into the graph database.
+  * adding a new participant using the Gaia-X Wizard: this gives you a VerifiableCredential. For the XFSC Catalogue to accept that, it's necessary to wrap it into a VerifiablePresentation.
+
+# 2024-07-04
+
+* What's the state?
+  * Open issues (in progress)
+    * Closed #208 (discussion continued from https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/issues/208#note_2534657 after previous meeting); updated #216 accordingly.
+  * New issues
+    * #234
+    * Make contribution easy
+      * document "how to contribute" ( #235)
+      * no easy way to contribute to gitlab.eclipse.org when your project is on GitHub instead, like [MERLOT](https://github.com/merlot-education/) – no explicit links, but local "file-copying" workarounds
+        * for the record: [EDC is actually hosted on GitHub](https://github.com/eclipse-edc/), so apparently it's not mandatory for Eclipse Foundation projects to use gitlab.eclipse.org
+    * MERLOT: access credentials as first-class citizens in the _graph_ rather than somewhere else via the API (required for certain business processes)
+      * versus: should the CES issue compliance for _credentials_, or rather for _claims_?
+      * not yet specified by Gaia-X Association (e.g., [in the Architecture Document](https://docs.gaia-x.eu/technical-committee/architecture-document/24.04/gx_services/#gaia-x-credential-event-service-ces) – the [CES](https://gitlab.com/gaia-x/lab/credentials-events-service) was realized before specification – in both, this should be documented as an issue)
+  * Merge Requests
+    * No new merge requests
+* AOB
+  * Implementation Forums started by [Gaia-X Hub Germany](https://github.com/gaia-x-hub-germany/)
+    * Bridging gap between overarching specifications such as Gaia-X and concrete technical components such as XFSC Catalogue
+    * [How to join](https://docs.google.com/forms/d/e/1FAIpQLSej3XQeQ9BSaq623XiqVZXRdNXuEl6rlHoAEYCn_eKE2gQaNw/viewform)
+    * [Catalogue](https://github.com/Gaia-X-Hub-Germany/IF-Catalogue) starting on Tue 16 Jul, 15:00–16:00
+    * overall [7 implementation forums](https://github.com/orgs/Gaia-X-Hub-Germany/repositories) so far, more to come, along the [Data Spaces Blueprint Building Blocks](https://dssc.eu/page/knowledge-base), complementing the upcoming DSSC Toolbox
+
+# 2024-06-20
+
+* What's the state?
+  * Open issues (in progress)
+    * #208
+      * How to handle deprecation of credentials
+      * use class and id together as unique identifier?
+        * Then we could not add split information on one subject in two different credentials
+        * Marc: Why not add all credentials to one presentation
+          * First add GX information and get compliance credential
+          * Add domain specific information later and then upload to catalogue
+          * receiving compliance credential and then putting the full SD in the catalog
+            * https://github.com/merlot-education/gxfscatalog-library/tree/main
+            * https://github.com/merlot-education/gxfscatalog-library/blob/main/src/main/java/eu/merloteducation/gxfscataloglibrary/service/GxfsCatalogService.java#L366
+          * Robert will test this solution
+  * New issues
+    * No new issues
+  * Merge Requests
+    * No new merge requests
+* AOB
+  * Online Training Session: XFSC Catalogue for the Spanish Community
+    * General Information
+    * Deployment
+    * Postman Tech Demo
+    * Networking: https://docs.google.com/document/d/1bkR9UD1i8n3T894POMdwuJtb4kaXm6VnGx0DLJCVdcM/edit?pli=1#heading=h.94zb2ggjbtql
+  * Update from last weeks point:
+    * MERLOT and ROMS projects will continue with their own fixes (ROMS: disabled verification; MERLOT: not checking compliance credentials)
+      * MERLOT will try to publish their patch
+      * update on patch: https://github.com/merlot-education/catalog-shapes/tree/main/gxfs-catalog
+
+# 2024-06-06
+
+* What's the state?
+  * General
+    * New release [v1.3.0](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/releases/1.3.0)
+  * Open issues (in progress)
+    * Given that #218 is done, let's discuss #208
+  * New issues
+    * commented #232
+  * Merge Requests
+    * merged since previous meeting: !335, !336, !337, !338
+* AOB
+  * question re. #178:
+    * former GXDCH had incorrect implementation of JWT2020 (was, for now, retained for compatibility)
+    * now, GXDCHs also supports the correct signatures
+    * the notaries, compliance service, etc. still signs with the incorrect implementation (which is not accepted by the XFSC Catalogue)
+    * MERLOT and ROMS projects will continue with their own fixes (ROMS: disabled verification; MERLOT: not checking compliance credentials)
+      * MERLOT will try to publish their patch
+    * Gaia-X AISBL won't fix it for now, as they will be switching from JWT2020 "embedded proofs" to "enveloped proofs" signing the _payload_; thus, in the near future (timeline?!), we'll see _one_ breaking change instead of two (cf. https://gitlab.com/gaia-x/lab/gxdch/-/issues/19)
+  * Reviewing [Tech-X](https://gaia-x.eu/tech-x-agenda-2024/)
+    * a few members of the Catalogue community had a successful [hackathon](https://gitlab.com/gaia-x/gaia-x-community/gx-hackathon/tech-x-2024-and-hackathon-7/) track on improving the LinkML-based CI that's used in Gaia-X Service Characteristics to generate schemas (SHACL, OWL, JSON-LD contexts)
+  * Eco/Fraunhofer will give a Webinar on the XFSC Catalogue for the Spanish Gaia-X Hub on 2024-06-17, to be followed by a hands-on workshop around October. We hope to recruit new members into the developers' community.
+
+# 2024-04-25
+
+* What's the state?
+  * Open issues (in progress)
+    * #218
+      * Question: Do we want to accept multiple VC types in a single VP
+      * Yes, Denis will think about how to update the SD handling accordingly
+        * This will impact the work on #208
+  * New issues
+  * Merge Requests
+    * !335
+      * implements solution for #218
+      * might also have an impact on #208
+* AOB
+  * Gaia-X Lab working on changing supported signature
+    * switch from embedded signature to envelope signature
+    * payload will be json web token
+
+# 2024-04-11
+
+* What's the state?
+  * Open issues (in progress)
+    * #218
+  * New issues
+    * #222
+  * Merge Requests
+    * !332 (should be merged if disabled by default)
+      * [discussion on "publish" functionality](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/merge_requests/332#note_2036843) (in addition to "subscribe")
+    * !333 will need some further discussion
+* AOB
+  * Update on Gaia-X Compliance → #222
+  * Any ideas for [hackathon proposals at Tech-X](https://gitlab.com/gaia-x/gaia-x-community/gx-hackathon/tech-x-2024-and-hackathon-7/-/wikis/home)? Deadline Thursday 18th.
+    * related: @langec @moosmannp are working on a proposal for advancing the WG Service Characteristics LinkML CI
+
+# 2024-03-28
+
+* What's the state?
+  * Open issues (in progress)
+    * #182 wiki page for related tools was created last week. This (GitLab wiki) is not what Eclipse is going to deprecate. wiki.eclipse.org will be deprecated.
+    * #173 @jxhn is going to open a new issue for the desired behaviour:
+      * besides `/participants` only have one endpoint for "any other credential"
+      * accept the submission of VPs that contain multiple credentials about _different_ subjects, including participants and non-participants ( #218)
+    * https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/issues/208#note_1987180
+  * New issues
+    * https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/issues/215#note_1991435
+  * Merge Requests
+    * !334
+* AOB
+
+# 2024-03-14
+
+* What's the state?
+  * Open issues (in progress)
+    * #182 Paul will create a Wiki Page for related tools
+      * Eclipse might close the Wiki? Think about other solution for documentation
+    * #193 / #208
+      * Should we accept VC without the VP wrapper
+        * yes, we should in some way. Implement switch to disable VP Signature verification?
+      * #208 Updating catalogue specification still ongoing
+    * #178 implements further signature validation, which works fine on tests done by John Hoffmann and Lena Sauermann
+    * #212 Denis will think about how to resolve this issue
+  * New issues
+    * #203
+      * Ask Christoph on current plans for registry to fetch shapes
+      * related to https://gitlab.eclipse.org/eclipse/xfsc/self-description-tooling/sd-creation-wizard-api/-/issues/23
+    * #199
+      * John will provide Denis with example files as soon as the signature works again for the compliance service
+    * Issues regarding SD Creation Wizard
+      * Paul will comment on discussion here: https://gitlab.eclipse.org/eclipse/xfsc/self-description-tooling/sd-creation-wizard-api/-/issues/23
+      * Paul will review Merge Requests
+  * Merge Requests
+    * !329 in progress, related to #201
+    * !328 Approved and will be merged after the meeting, closing #178
+* AOB
+
+# 2024-02-29
+
+* What's the state?
+  * Open issues (in progress)
+    * https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/issues/208#note_1796324
+    * #193
+    * #178
+  * Open issues (raised)
+  * New issues
+    * Namespace URIs of the schema used by the Catalogue inconsistent with what the Gaia-X Compliance Service accepts ( @gristow) – this is a sub-task of #199
+    * #211: Create new [release](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/releases)? Currently, the latest is 1.0.1. @schuberr, @dsukhoroslov
+  * Merge Requests
+    * !325 and related MRs fixed #210 Current Neo4j version leads to error when using docker (issue / MR will follow)
+* AOB
+  * [GXFS project](https://gxfs.eu/) will end in 2024, and is progressing in the transition from public funding to a self-sustaining community effort.
+    * Coordination of the XFSC Catalogue Developers' Community is no longer _funded_ by GXFS but will continue – driven by the community in their own interest. Fraunhofer FIT will continue to run this call, motivated by their involvement in, e.g., Datenraum Kultur (German culture data space) and Gaia-X 4 Future Mobility.
+    * @laureshamemeti presented XFSC Roadmap 2024
+      1. Q1: advancing toolbox
+      2. Q2: finalizing toolbox
+      3. Q3/4: community adoption/uptake
+  * In 2 weeks: [Data Spaces Symposium](https://www.data-spaces-symposium.eu/) in Darmstadt; this call will take place nevertheless, moderated by @moosmannp
+
+# 2024-02-15
+
+* What's the state?
+  * Open issues (in progress)
+    * #193
+      * Analysis of current code in progress
+      * Bigger update next meeting
+      * Is there any way to assist on this issue?
+        * After initial analysis, Maharshi will set up a meeting with Fabian to discuss potential collaboration
+  * Open issues (raised)
+    * #208
+      * understand the implication of VC1 != VC2 but pointing to the same Credential Subject
+      * see Architecture Document Chapters:
+        * [Identification of Self-Descriptions](https://gaia-x.gitlab.io/data-infrastructure-federation-services/cat/architecture-document/architecture/catalogue-architecture.html#\_identification_of_self_descriptions)
+        * [Self Description Store](https://gaia-x.gitlab.io/data-infrastructure-federation-services/cat/architecture-document/architecture/catalogue-architecture.html#\_self_description_store)
+        * [Adding a Self Description for an offering](https://gaia-x.gitlab.io/data-infrastructure-federation-services/cat/architecture-document/architecture/catalogue-architecture.html#\_adding_a_self_description_for_an_offering)
+      * Fraunhofer FIT team will have a look into this until the next meeting
+  * New issues
+    * Current Neo4j version leads to error when using docker (issue / MR will follow)
+  * Merge Requests
+    * !321 [Increase VP character limits](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/merge_requests/321#top)
+      * Related to #199 since it is necessary regarding compatibility with Gaia-X Lab Wizard
+    * !323 Fixed issue when disabling signature check
+    * !322 Fixed expired expiration date
+* AOB
+
+# 2024-02-01
+
+* What's the state?
+  * Open issues (in progress)
+    * Update on https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/issues/178
+      * Signature implementation of the catalogue correct according to specifications
+      * Signature implementation of compliance service will be changed in next update (around end of Q2)
+      * Till then it might be best to disable signature verification from the catalogue side
+    * #193
+      * Credential Event Service functional requirements survey. Conclusions:
+        * The service stays publicly open (no onboarding required) and freely accessible for consumption (pull/GET) and publication (push/POST)
+
+          The rational is that the content of the Credentials is NOT shared on CES. Only the resolvable ID of the Credentials. Should the owner/holder of the credentials wish to even keep the ID of their credentials private, then don’t use the public CES instance and either spawn an instance private to the holder’s ecosystem or use another mechanism for publication.
+        * The service should be Available and Partition Tolerant, not necessarily Consistent.
+
+          Check https://en.wikipedia.org/wiki/CAP_theorem
+        * The service is going to expose 2 types of endpoints:
+          1. We keep today’s endpoints accepting only Gaia-X Compliance credentials
+          2. We add a new one accepting resolvable IDs of cryptographically valid Verifiable Credentials
+
+             If there is an abuse, we might:
+             1. Add constraints on the type of issuer
+             2. Reduce data retention
+        * The service is going to accept standard OIDC4VP API. (To be confirmed shortly)
+    * The GXFS-FR Catalogue apparently can merge VCs from multiple sources pointing to the same credentialSubject: https://gitlab.com/gaia-x/data-infrastructure-federation-services/deployment-scenario/catalogue/federated-catalogue → we need to understand how that works (-\> #208).
+      * Lena will open an issue and look into the implementation of the GXFS-FR Catalogue
+  * Open issues (raised)
+    * #207 Frontend Requirements
+      * Feedback will be given as comments
+  * New issues
+    * Merging of VCs #208
+    * Catalogue only accepts VPs, not VCs -\> Update #193 with this issue
+    * https://gitlab.eclipse.org/eclipse/xfsc/self-description-tooling/sd-creation-wizard-api/-/issues/20
+      * Robert Schubert is waiting on answer from Lauresha
+      * Paul will double check with Robert and if necessary try to get an answer
+  * Merge Requests
+    * !314 / !315 Currently no updates
+* AOB
+  * Update from MERLOT
+    * https://github.com/merlot-education/gxfscatalog-library
+    * related to #198
+  * FC specific chat channel: how to create?
+    * Paul will reach out to Lauresha on how to create such a Matrix channel
+  * On enabling the W3C Verifiable Credentials Data Model to explicitly support SHACL as a "credential schema" language (in addition to JSON Schema, which is already supported), there was a discussion with W3C:  [https://github.com/w3c/vc-data-model/pull/1416](https://github.com/w3c/vc-data-model/pull/1416 "https://github.com/w3c/vc-data-model/pull/1416") (related: [https://github.com/w3c/vc-data-model/issues/1419](https://github.com/w3c/vc-data-model/issues/1419 "https://github.com/w3c/vc-data-model/issues/1419"), [https://github.com/w3c/vc-data-model/discussions/1411](https://github.com/w3c/vc-data-model/discussions/1411 "https://github.com/w3c/vc-data-model/discussions/1411"))
+
+# 2024-01-18
+
+* What's the state?
+  * Open issues (in progress)
+    * further discussion on query language support #197. FYI [here's how the mapping between the RDF/JSON-LD and openCypher data models is defined for now](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/blob/main/fc-service-core/src/main/java/eu/xfsc/fc/core/config/GraphDbConfig.java) (hard-coded).
+  * Open issues (raised)
+    * [examples/gx.rdf](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/blob/6a7423c767e1a0f4bdc37bba3e6b601df0a71822/examples/gx.rdf), which was added via !313, strangely declares "LegalParticipant" as a subclass of "ServiceOffering" – will be fixed via #206
+    * Issue with Gaia-X Compliance Service: [domain-specific extensions to credentials](https://gitlab.com/gaia-x/lab/compliance/gx-compliance/-/issues/58).
+      * After our previous call, the discussion continued [from this post](https://gitlab.com/gaia-x/lab/compliance/gx-compliance/-/issues/58#note_1714760054).
+      * The supporters of this issue will further prepare their point on Monday 2024-01-22, and afterwards conclude the discussion with the Gaia-X Lab.
+  * New issues
+    * requirements for a future UI #207
+  * Merge Requests
+    * Revisiting !314 and !315, which, for now, were only merged into [a feature branch](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/commits/feat-ces-event-integration)
+      * smartSense happy to take this up (no hard time commitment), @moosmannp will point them to the "right" SHACL files ([here's what the Gaia-X Registry and thus the CES implements at the moment](https://gitlab.com/gaia-x/lab/compliance/gx-registry/-/blob/development/src/static/shapes/latest/trustframework.ttl?ref_type=heads#L1066))
+* AOB
+  * relevant specifications for hierarchical file structures pointed out in https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/issues/192#note_1653888
+  * new TSA with [new Signer](https://gitlab.eclipse.org/eclipse/xfsc/tsa/signer) passed QA this week; will be featured in 22/23 January Tech Workshop (which will focus on [TRAIN](https://gitlab.eclipse.org/eclipse/xfsc/train/))
+    * feedback to implementation team welcome this week
+      * preference: issues in the respective repositories
+      * also fine: email to Lauresha
+    * of interest to us: what's that signer compatible with? (cf. #178)
+  * Who is (seriously) using queries (openCypher, SPARQL, …), and for what purpose / use case?
+    * Let's start a systematic documentation – when more people with project / use case experience are in the call
+    * Background: [only very few queries have been documented for the whole community](https://gitlab.eclipse.org/eclipse/xfsc/workshop/xfsc-workshop/-/blob/main/Catalogue/Basics/README.md?ref_type=heads)
+
+# 2024-01-04
+
+* What's the state?
+  * Open issues (in progress)
+  * Open issues (raised)
+    * Issue with Gaia-X Compliance Service: [domain-specific extensions to credentials](https://gitlab.com/gaia-x/lab/compliance/gx-compliance/-/issues/58) – [discussion in progress](https://gitlab.com/gaia-x/lab/compliance/gx-compliance/-/issues/58#note_1704497894)
+  * New issues
+  * Merge Requests
+    * Revisiting !314 and !315, which, for now, were only merged into [a feature branch](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/commits/feat-ces-event-integration) – will be done on 2024-01-18
+* AOB
+  * new TSA with [new Signer](https://gitlab.eclipse.org/eclipse/xfsc/tsa/signer) is ready for QA; QA will be done next week in preparation of 22/23 January Tech Workshop (which will focus on [TRAIN](https://gitlab.eclipse.org/eclipse/xfsc/train/))
+    * what's that signer compatible with? (cf. #178)
+    * draft workshop agenda was discussed during call
+  * Tech workshop participant encountered problems with "Example 2: Make a build of fc-service from the Dockerfile" – resolved :slight_smile:
+  * Who is (seriously) using queries (openCypher, SPARQL, …), and for what purpose / use case?
+    * Let's start a systematic documentation – when more people with project / use case experience are in the call
+    * Background: [only very few queries have been documented for the whole community](https://gitlab.eclipse.org/eclipse/xfsc/workshop/xfsc-workshop/-/blob/main/Catalogue/Basics/README.md?ref_type=heads)
+    * Support for semantics in queries is limited, as the ontology is not currently indexed into the graph database (known issue #134 – short summary: the case was understood, but in the 1st implementation phase there were no resources available to get it implemented)
+
+# 2023-12-21
+
+* What's the state?
+  * Open issues (in progress)
+    * !197 other query languages
+    * !198 client libraries in other programming languages
+  * Open issues (raised)
+  * New issues
+    * Related issue with Gaia-X Compliance Service: [domain-specific extensions to credentials](https://gitlab.com/gaia-x/lab/compliance/gx-compliance/-/issues/58)
+  * Merge Requests
+    * Revisiting !314 and !315, which, for now, were only merged into [a feature branch](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/commits/feat-ces-event-integration)
+    * !317 was merged by @dsukhoroslov – procedural questions by @langec
+      * (How) can we enforce reviews/approvals before merge?
+        * We are generally supportive of having mandatory approvals
+        * @dsukhoroslov will ask @laureshamemeti how to have them enabled for this project
+      * GitLab strangely pointed out vulnerabilities – they are not necessarily in our code (at least not in !317), but in _dependencies_. – @dsukhoroslov will create a new issue about that.
+* AOB
+  * If you do not have a role in this project/repository, please let @laureshamemeti know (who is the only _maintainer_).
+  * [Harbor Registry is in place](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/harbor/repositories)
+    * but giving 404 to many of us, and others are not yet able to access the recent artifacts.
+    * current workaround (also discussed in Matrix chat): go to [Jobs](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/jobs), check for an `.io` URL in the log of the `deploy:jdk11` job, and use that with Docker.
+  * Who is (seriously) using queries (openCypher, SPARQL, …), and for what purpose / use case?
+    * Let's start a systematic documentation.
+  * [Gaia-X WG Service Characteristics](https://gitlab.com/gaia-x/technical-committee/service-characteristics/) now has the new CI to create schemas. Next step is (for the Gaia-X Lab staff) to publish these latest schemas through the registry, replacing the manually created workaround that is currently in place.
+
+# 2023-12-07
+
+* What's the state?
+  * Open issues (in progress)
+    * #178
+      * Denis has proposed a solution for another gaiax project. Contact with Christoph 
+    * #193
+      * It is merged in another branch, requires more review  
+    * #199
+      * Contact John Hoffmann for further progress and state 
+  * Open issues (raised)
+    * #201 (connected to #199 ?)
+      * We know how to make it but we in the need of  deveoplement resources. 
+    * #202
+      * This is supported. Futher investigation to find the current issue
+    * #203 (connected to #199 ?)
+      * We need dev. resource.  
+      * Registry should provide some apis for notification  
+      * A refresh checker code is needed  
+      * It is a big rish to have a non-compatible schema (Solution: a sandbox to check if the new schema is compatible or not, otherwise reject it) 
+  * New issues
+    * #204
+      * Further details are required from Lange and schbert. What needed and what extent for issue 
+  * Merge Requests
+    * !314 and !315 merged into a new feature branch [feat-ces-event-integration](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/commits/feat-ces-event-integration). This is connected to #193 and will be used at the upcoming GXFS Tech Workshop
+* AOB
+  * Who is (seriously) using openCypher queries, and for what purpose / use case?
+    * Make a sheet could be an idea and send by email. Maybe add SPARQL as well  
+  * FYI in Gaia-X WG Service Characteristics the implementation of the new CI that creates the new schemas is technically complete, now being tested. Thus, we will soon have the "right" schemas in the Gaia-X Registry rather than temporary workarounds.
+
+# 2023-11-23
+
+* What's the state?
+  * Open Issues
+    * #178
+      * in good progress among @hrohmer, @fabianscheidt, @jxhn et al.
+      * Unit tests need revision, potential confusion on "what's the right schema"
+    * #193
+      * code for pulling from CES being tested – not yet in this repo. New developer Dilip (smartSense) was just onboarded and will open MR
+      * Part of the next GXFS Tech Workshop (12./13. December in Cologne)
+      * need _frontend_ to demonstrate Catalogue/CES interaction – possible solution by using XFSC WFE to be discussed next week, also in preparation of the Tech Workshop
+      * Postman as a simple frontend – [yes, it's already part of this project](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/tree/main/fc-tools)
+    * #199 – being investigated, also including connected issue #202
+  * New Issues
+    * #200 – resolved via !313
+    * #201
+    * #202
+    * future work: thinking #199 further towards #203
+  * Merge Requests
+    * !305
+      * Was closed since it will be handled by the work done for #199
+* AOB
+  * reminder of 2FA in the Eclipse repositories ([how to activate](https://gitlab.eclipse.org/help/user/profile/account/two_factor_authentication.md))
+  * EDC / XFSC Catalogue Integration
+    * Exchange between @ahemid, Jérome and @schuberr
+    * Very different approaches based on different business requirements / architecture backgrounds:
+      * "EDC / XFSC Catalogue Integration" is not specific enough
+      * Need to make clear what exactly is being done
+      * Create a Wiki page with an overview of what kind of work is being done in the different projects – @ahemid will create an issue and involve @schuberr
+  * @schuberr and team wanted to contribute to https://gitlab.eclipse.org/eclipse/xfsc/self-description-tooling/sd-creation-wizard-api but pipeline is failing right now – might be resolved in the scope of general XFSC/Eclipse works. @moosmannp could you please monitor this progress?
+
+# 2023-11-09
+
+- What's the state?
+  - Update on EDC Integration (Ahmad)
+    - Goal is to get catalogue data instances from EDC
+    - PLC AAD did something similiar
+    - Merlot implemented this in the opposite direction (take from XFSC catalogue and store in EDC)
+    - How helpful is a direct connection? Might it be more helpful to talk to the CES?
+    - Send mail to Jerome, Robert and Ahmad for exhcange regarding EDC \<-\> XFSC Catalogue
+  - Open Issues
+    - #178
+      - Meeting with Sebastian Duda, any updates?
+        - swapping dependency and see if it improves the situation
+        - setting up environment for testing
+        - different schema and different signature
+        - isolate signature problem
+        - working on changes for validation logic
+      - Consideration: Compatibility? Do we want to keep supporting the old signer?
+        - More general: Is there a governance process
+        - Do we have a release schedule / semantic versioning?
+        - We need a proper pipeline to build the catalogue and push to a registry
+        - \-\> Needs to be checked with ECO / Eclipse Foundation
+    - #193
+      - Denis reached out to Maharshi, any updates?
+        - No updates yet
+        - Topic relevant for the next GXFS Tech Workshop taking place in Cologne in December
+        - Exchagne between Christoph Lange and Maharshi at the Gaia-X Summit
+    - #199
+      - Take a look at comment of John Hoffmann
+        - The library used doesn't seem to be able to handle different ways to express the json-ld context
+        - John will open issue
+        - Denis will take a look at it since he has an idea for an easy fix (adjust loader parameters)
+      - Request by Bonian Riebe to point to the related parts of the implementation
+        - issue will be updated
+  - Merge Requests
+    - !311 Merged
+    - !312 Merged
+    - !305 Merge or add GX-Schema? (see #199)
+      - \-\> Add GX-Schema
+
+# 2023-10-26
+
+- What's the state?
+  - Merge Requests
+    - !305
+      - Doesn't solve compability issues with gaia-x lab (-\> new issue #199)
+        - Need to add GX schema as default schema to XFSC Catalogue
+        - Catalogue should accept credentials with the 'gx' namespace
+        - Catalogue should accept signature of the Compliance Service
+        - Quick and dirty approach: Allow everything to be uploaded to the catalogue ( !301)
+  - Existing issues
+    - #193
+      - Lauresha will get Maharshi and Denis in contact (Add Khalil regarding potential re-use of EDC / Catalogue integration attempt)
+    - #178
+      - Preparation: Create an working SD with GXFS Catalogue and Signature of Compliance Service
+      - Meeting with Sebastian Duda on the 27th of October
+  - New Issues?
+    - #197 Feature Request: Further Query Languages?
+      - Please comment if this is relevant to you
+    - #198 Feature Request: Further Client Libraries?
+      - Please comment if this is relevant to you
+
+# 2023-10-12
+
+- What's the state?
+  - Merge Requests
+    - !305
+      - Adds missing properties (LEI) from Trust Framework 22.10 to the default schema
+      - Doesn't solve compatibility issues with the Gaia-X Lab Wizard regarding the used namespaces or signatures
+      - Paul Moosmann will review this MR
+  - State of existing issues
+    - #193
+      - Step 1.1: Check if existing Self Descriptions fit the stated requirements (-\> Paul Moosmann)
+      - Step 1.2: Maharshi Suchak will try to solve this step, Denis will point him towards the right direction
+      - To check with Philip Hertweck: Where to do the booking regarding the credential events in the SD Management / Storage module
+    - #178
+      - Fabian Scheidt has an implementation idea
+      - Try to reach out to Sebastian Duda and connect him with Fabian Scheidt
+- Work Schedule and Priorities
+  - What is important for which project?
+    - Project Labels have been introduced and can be used to link issues to the related projects
+
+# 2023-09-28
+
+- Welcome: purpose and expectations
+  - Join the community: [matrix chat](https://app.element.io/#/room/!flmTthUebPfZFnEyxM:matrix.org), make sure you are registered in [Eclipse GitLab](https://gitlab.eclipse.org/eclipse/xfsc/cat)
+  - You will receive the invitation from Eclipse to do the contributor agreement (to ensure proper open source governance)
+- Introduce yourself in 15 seconds: name, company, Gaia-X project(s), technical skills
+  - [Google Tables](https://docs.google.com/spreadsheets/d/13Qi_PgyrGTnf4TZyM8S75qOfJaHlu7BBiIbvHz6lcrY/edit?usp=sharing)
+- The current state of XFSC Catalog
+  - The current repo of the XFSC Catalog
+    - Eclipse Projects / xfsc / Federated Catalogue / FC Service · GitLab
+    - [Architecture Document](https://gaia-x.gitlab.io/data-infrastructure-federation-services/cat/architecture-document/architecture/catalogue-architecture.html) for design decisions
+  - Discussing open merge requests
+    - !305
+  - Syncing across catalogues with the Credential Exchange Service (CES)
+    - [Readme](https://gitlab.com/gaia-x/lab/credentials-events-service/-/blob/development/README.md)
+    - [Swagger UI](https://ces-v1.lab.gaia-x.eu/q/swagger-ui/)
+    - smartSense has started working with CES
+  - More specifically: EDC Extension for XFSC Catalog
+    - Who is interested in this?
+    - Who is working on such solutions?
+    - [GitLab](https://gitlab.cc-asp.fraunhofer.de/edc-components/edc-gxfs-catalogue-extension)
+- The current development and improvement
+  - The current Issues on the repo
+    - #178
+- Work Schedule and Priorities
+- Based on discussions during this meeting, the priorities and dependencies can be identified.
+- We'll set up per-project labels for all projects in the repo so that we can express "what issue/MR is relevant to what project"
+- The current availability and development support
+  - Meetings every 2 weeks
+  - Assigning the available tasks and duties based on the availability and development skills.
+- Summary
+- Event announcements
+  - GXFS Tech Workshop # 4, 17 October, Reutlingen (3 hours): focusing on #172 (frontend API)
+  - Gaia-X Summit, 9-10 November, Alicante
+  - GXFS Tech Workshop # 5, 12-13 December, Cologne
