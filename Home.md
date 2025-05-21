@@ -1,1 +1,8 @@
-Welcome to the federated-catalogue wiki!
+- [Catalogue Architecture](FC Architecture)
+- [Catalogue Security Concept](FC Security)
+- [Catalogue REST API](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/blob/main/openapi/fc_openapi.yaml)
+- [Catalogue Build Procedures](Build & Test Procedures)
+- [Installation & Configuration Guide](Installation & Configuration Guide)
+- [Catalogue Verification](FC Test Procedures and Results)
+- [Related Tools](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/wikis/Related-Tools)
+- [XFSC Catalogue Developers' Community Call Meetings](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/wikis/XFSC-Catalogue-Developers'-Community-Call-Meetings)
