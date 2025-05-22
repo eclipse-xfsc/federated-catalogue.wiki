@@ -4,17 +4,28 @@
   * New members (here: focus on companies and projects)
     * no new members
   * Open issues (in progress)
-    * #6
-  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
-    * Where's the activity log in GitHub?
+    * https://github.com/eclipse-xfsc/federated-catalogue/issues/6
+    * https://gitlab.eclipse.org/groups/eclipse/xfsc/cat/-/epics/6 (Loire release) was migrated?! If so, where?
+      * Lucas, Gerald, Denis, Paul, Christoph will meet 2025-05-23 to discuss next steps
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
     * no new issues
   * Merge Requests
     * no new merge requests
   * AOB
     * Migration of Repository to GitLab: basically in place, but:
-      * links from the minutes to old issues and MRs (GitHub terminology: PRs = pull requests) are now broken, don't point to GitHub
-    * recap of Tech-X and hackathon
-    * We will postpone the demo from Benedikt to the next meeting, since this weeks meeting did not have too many participants 
+      * links from the minutes to old issues and MRs (GitHub terminology: PRs = pull requests) are now broken, don't point to GitHub (https://github.com/eclipse-xfsc/federated-catalogue/issues/28)
+      * Epics were not ported; see "Loire" above
+      * please let us know when you observe further things that broke
+    * recap of [Tech-X](https://gaia-x.eu/market-x-tech-x-2025-agenda/) and [hackathon](https://gitlab.com/gaia-x/gaia-x-community/gx-hackathon/tech-x-2025-and-hackathon-8)
+      * our intended task (Loire release) was not feasible due to short-notice lack of resources
+        * thanks to help from smartSense, a different/related thing was done: improving credential handling in interaction with the CES (https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/merge_requests/348)
+          * Paul with manually re-create this as a PR in GitHub
+        * "our" hackathon team members did discuss things informally
+      * there were presentations broadly related to Catalogues and credentials in general
+      * confirmation of uncertainty around XFSC Catalogue given the end of old projects
+    * Fraunhofer FIT had short meeting with eco re. FACIS project: specification of Catalogue implementation requirements (to then be contracted to implementation partners)
+    * Benedikt Arnold demonstrated SPARQL-star queries (PR will follow soon)
+    * Question from Lauresha: are any hardware requirements documented? – Not formally/officially, but 128 MiB memory were probably sufficient. The https://github.com/eclipse-xfsc/federated-catalogue/wiki/FC-Performance-Tests were done with Kubernetes defaults
 
 # 2025-05-08
 
@@ -57,8 +68,7 @@
           * What needs to be changed
           * Do the changes solve the existing issues?
           * Do we need two separate solutions, or is it feasible to completely switch?
-
-    New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
     * #261
       * Denis can investigate, but it should be fixed by re-installing the catalogue
   * Merge Requests
