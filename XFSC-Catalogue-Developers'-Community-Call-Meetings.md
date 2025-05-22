@@ -1,3 +1,25 @@
+# 2025-05-22
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+    * no new members
+  * Open issues (in progress)
+    * #6
+  * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
+    * Where's the activity log in GitHub?
+    * no new issues
+  * Merge Requests
+    * no new merge requests
+  * AOB
+    * Migration of Repository to GitLab: basically in place, but:
+      * links from the minutes to old issues and MRs (GitHub terminology: PRs = pull requests) are now broken, don't point to GitHub
+    * recap of Tech-X and hackathon
+    * We will postpone the demo from Benedikt to the next meeting, since this weeks meeting did not have too many participants 
+
+# 2025-05-08
+
+(short meeting; not much discussed)
+
 # 2025-04-24
 
 * What's the state?
