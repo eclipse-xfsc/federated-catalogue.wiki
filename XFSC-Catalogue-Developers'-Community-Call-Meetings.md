@@ -1,3 +1,18 @@
+# 2025-06-05
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+    * no new members
+  * Open issues (in progress)
+    * no updates
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * Issue #31 created which contains the epic #6 from the GitLab Repository
+      * Lucas was on vacation, so didn't start working on it yet
+      * Lucas will have a look at issue #14 as "low-hanging fruit", to get a pull request in as argument to grant him the comitter role
+  * Pull Requests
+    * automatically generated PRs regarding dependencies, will be discussed next time if Denis is present
+  * AOB
+
 # 2025-05-22
 
 * What's the state?
