@@ -1,3 +1,25 @@
+# 2025-06-26
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+    * Ingo Lück (Materna)
+      * projects: CO2for-IT dataspace for forestry, Construct-X for construction industry, SmartLivingNext, Gaia-X 4 Future Mobility (ROMS is over, MoveID still running)
+        * Christoph Lange points out related project https://champi40ns.eu/ (2022–2026)
+  * Leaving members
+    * Lucas Schnebele, Software AG (thanks for reporting https://github.com/eclipse-xfsc/federated-catalogue/issues/36). Sorry that we couldn't get the committer approval done
+  * Open issues (in progress)
+    * no updates
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * https://github.com/eclipse-xfsc/federated-catalogue/issues/36 – Denis Sukhoroslov will look into it as time permits
+  * Pull Requests
+    * automatically generated PRs regarding dependencies: 5, 33, 34, 35, 37.  Denis will check them and will accept some of them.
+* AOB
+  * FACIS (FYI [the overall formal scope](https://foerderportal.bund.de/foekat/jsp/SucheAction.do?actionMode=view&fkz=13IPC035A)): Fraunhofer FIT will get a small contract to perform the following tasks during July/August/September:
+    * write a formal technical requirements specification for evolving the XFSC Catalogue for use in the FACIS project, e.g., together with the XFSC Orchestration Engine and the Digital Contracting Service, which also includes Gaia-X Loire compatibility. Based on this specification, eco will issue a request for proposals to get the actual implementation done by a contractor.
+    * some updates to the Trusted Cloud schemas
+    * some fixes to the https://github.com/eclipse-xfsc/sd-creation-wizard-frontend
+  * next meetings will be out-of-schedule, on July 10 and 24. July 31 is back in the regular schedule. August to be discussed. Everyone is welcome to use GitHub discussion.
+
 # 2025-06-05
 
 * What's the state?
@@ -11,7 +33,7 @@
       * Lucas will have a look at issue #14 as "low-hanging fruit", to get a pull request in as argument to grant him the comitter role
   * Pull Requests
     * automatically generated PRs regarding dependencies, will be discussed next time if Denis is present
-  * AOB
+* AOB
 
 # 2025-05-22
 
@@ -26,21 +48,21 @@
     * no new issues
   * Merge Requests
     * no new merge requests
-  * AOB
-    * Migration of Repository to GitLab: basically in place, but:
-      * links from the minutes to old issues and MRs (GitHub terminology: PRs = pull requests) are now broken, don't point to GitHub (https://github.com/eclipse-xfsc/federated-catalogue/issues/28)
-      * Epics were not ported; see "Loire" above
-      * please let us know when you observe further things that broke
-    * recap of [Tech-X](https://gaia-x.eu/market-x-tech-x-2025-agenda/) and [hackathon](https://gitlab.com/gaia-x/gaia-x-community/gx-hackathon/tech-x-2025-and-hackathon-8)
-      * our intended task (Loire release) was not feasible due to short-notice lack of resources
-        * thanks to help from smartSense, a different/related thing was done: improving credential handling in interaction with the CES (https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/merge_requests/348)
-          * Paul with manually re-create this as a PR in GitHub
-        * "our" hackathon team members did discuss things informally
-      * there were presentations broadly related to Catalogues and credentials in general
-      * confirmation of uncertainty around XFSC Catalogue given the end of old projects
-    * Fraunhofer FIT had short meeting with eco re. FACIS project: specification of Catalogue implementation requirements (to then be contracted to implementation partners)
-    * Benedikt Arnold demonstrated SPARQL-star queries (PR will follow soon)
-    * Question from Lauresha: are any hardware requirements documented? – Not formally/officially, but 128 MiB memory were probably sufficient. The https://github.com/eclipse-xfsc/federated-catalogue/wiki/FC-Performance-Tests were done with Kubernetes defaults
+* AOB
+  * Migration of Repository to GitLab: basically in place, but:
+    * links from the minutes to old issues and MRs (GitHub terminology: PRs = pull requests) are now broken, don't point to GitHub (https://github.com/eclipse-xfsc/federated-catalogue/issues/28)
+    * Epics were not ported; see "Loire" above
+    * please let us know when you observe further things that broke
+  * recap of [Tech-X](https://gaia-x.eu/market-x-tech-x-2025-agenda/) and [hackathon](https://gitlab.com/gaia-x/gaia-x-community/gx-hackathon/tech-x-2025-and-hackathon-8)
+    * our intended task (Loire release) was not feasible due to short-notice lack of resources
+      * thanks to help from smartSense, a different/related thing was done: improving credential handling in interaction with the CES (https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/merge_requests/348)
+        * Paul with manually re-create this as a PR in GitHub
+      * "our" hackathon team members did discuss things informally
+    * there were presentations broadly related to Catalogues and credentials in general
+    * confirmation of uncertainty around XFSC Catalogue given the end of old projects
+  * Fraunhofer FIT had short meeting with eco re. FACIS project: specification of Catalogue implementation requirements (to then be contracted to implementation partners)
+  * Benedikt Arnold demonstrated SPARQL-star queries (PR will follow soon)
+  * Question from Lauresha: are any hardware requirements documented? – Not formally/officially, but 128 MiB memory were probably sufficient. The https://github.com/eclipse-xfsc/federated-catalogue/wiki/FC-Performance-Tests were done with Kubernetes defaults
 
 # 2025-05-08
 
