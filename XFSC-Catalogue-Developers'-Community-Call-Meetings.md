@@ -1,3 +1,24 @@
+# 2025-07-10
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+    * Ovidiu Avasilcai (T-Systems) – Simpl, adapting EDC
+  * Open issues (in progress)
+    * [Loire](https://github.com/eclipse-xfsc/federated-catalogue/issues/31): Materna reports on their recent discussion of it
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * no updates
+  * Pull Requests
+    * Dependency bumps via bot: looked into #5, while #33, #37 are still open, and #38 and #39 are new.  Denis will check them and will accept some of them.
+* AOB
+  * [FACIS](https://www.facis.eu/)
+    * work on the formal technical requirements specification for the Digital Contract Service has started; this is the priority till end of July, maybe till early August.  In this service, the XFSC Catalogue will be used for managing the lifecycle of contract templates and of contracts.  There is a broad scope of contracts, including data usage contracts as well as SLAs for cloud services.  The catalogue perspective is represented by Christoph Lange and Paul Moosmann (both Fraunhofer FIT).
+    * further Catalogue requirements specification will start in August.  If, during this work, we come up with a better understanding of, e.g., the Loire compatibility, we (Fraunhofer FIT) will document it here in the repository.
+  * Discussion of some features from a Simpl perspective:
+    * Usage of `sh:closed` (should technically not be a problem but "union shapes graph" validation approach might have undesired practical consequences), validation against union shapes graph does not permit multiple alternative shapes ([see specification here](https://gaia-x.gitlab.io/data-infrastructure-federation-services/cat/architecture-document/architecture/catalogue-architecture.html#_schema_management_store)).
+    * Simpl relies on a different authentication than Keycloak, but for the XFSC Catalogue Keycloak is currently required (?) – but the XFSC Catalogue can also be configured to use XFSC AAS instead.
+  * next meetings will be out-of-schedule, on July 10 and 24, on August 7 and 21.  Back to regular schedule from August 28?  To be discussed in August.
+    * Everyone is welcome to use GitHub discussion meanwhile.
+
 # 2025-06-26
 
 * What's the state?
