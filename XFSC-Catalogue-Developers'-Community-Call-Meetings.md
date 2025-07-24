@@ -2,6 +2,44 @@
 
 * What's the state?
   * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * [Loire](https://github.com/eclipse-xfsc/federated-catalogue/issues/31): see "AOB" below
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * no updates
+  * Pull Requests
+    * Dependency bumps via bot: #5 merged, while #37, #38, #39, #40, and #41 are new.  Denis will check them and will accept some of them.
+* AOB
+  * Andreas Weiss (eco): XFSC Catalogue (together with other components such as OCM, PCM, TSA, Orchestration Engine) is being used in [FACIS](https://www.facis.eu/) and related projects
+    * listing Trusted Cloud offerings
+    * aviation PoC and other real-world requirements
+    * [distributed] asset management compliant with Gaia-X Trust Framework
+    * [Loire](https://github.com/eclipse-xfsc/federated-catalogue/issues/31) compatibility is required for this
+    * the running projects have the potential and budget to make implementation contracts, but these need to have a clear goal.  And, of course, the result of these contracts should be fed back into this community project.
+    * [demo video](https://drive.google.com/file/d/1yy8vbFIpYiFKysevkXJU536yF3YVEO9o/view):
+      * easy deployment in clusters
+      * AI-based prompts for Orchestration Engine (from around 4:00)
+    * Specification of Digital Contracting Service (Christoph):
+      * Catalogue is suitable for realizing Contract Template Repository with mostly minor changes.  Spec based on which implementations will be tendered will specify requirements and probably _suggest_ that the XFSC Catalogue might be suitable for meeting them.  Open questions:
+        * filter-based search on PostgreSQL database: only active SDs (like graph), or all SDs?
+        * what identifiers are given to SHACL shapes: UUIDs? – probably rather a hash/digest of the schema (which then changes when a new version is uploaded)
+        * what do our build scripts look like?  (Maven's pom.xml plus per-module ones, as well as Helm charts)
+        * are we ready for monitoring and incident response?  (Not implemented, but can be implemented by adapting Spring Boot configuration)
+      * Catalogue, with some conceptual modifications (not storing but pointing to credentials, which the holders release upon request through their OCMs), might additionally meet the requirements for Contract Storage & Archiving.
+  * Related question: what [Gaia-X releases](https://docs.gaia-x.eu/), esp. Tagus, is the Catalogue compatible with?
+    * From a formal/legal/administrative perspective: with the 2021 GXFS requirements specification it was implemented against, including the 2021 Gaia-X specifications referenced by the GXFS specification. On top of that, it is also compatible with the 2022 Trust Framework. This state is summarized in [the catalogue-specific architecture document](https://gaia-x.gitlab.io/data-infrastructure-federation-services/cat/architecture-document/architecture/catalogue-architecture.html).
+    * From a practical perspective, …
+      * … I (Christoph) think (but would have to verify) that the changes in subsequent releases of Gaia-X, up to and including Tagus, did not seriously affect the Catalogue’s functionality, …
+      * … and a few additional bug fixes and feature implementations were made in the catalogue, but (for lack of capacity of all developers) in a way that was needed by projects, but not systematically aiming for full compliance with any Gaia-X specification.
+      * Luckily (Denis), proof verification is implemented in a pluggable way.
+    * For a complete understanding, we'd need a mapping between Gaia-X specifications ↔ Catalogue Architecture Document ↔ Catalogue source code (e.g., [verification module](https://github.com/eclipse-xfsc/federated-catalogue/tree/main/fc-service-core/src/main/java/eu/xfsc/fc/core/service/verification), and [default schemas](https://github.com/eclipse-xfsc/federated-catalogue/tree/main/fc-service-core/src/main/resources/defaultschema)).
+    * avoiding redundancy in future:
+      * can signature validation be delegated to an external service?
+      * can policies be managed by the TSA?
+
+# 2025-07-10
+
+* What's the state?
+  * New members (here: focus on companies and projects)
     * Ovidiu Avasilcai (T-Systems) – Simpl, adapting EDC
   * Open issues (in progress)
     * [Loire](https://github.com/eclipse-xfsc/federated-catalogue/issues/31): Materna reports on their recent discussion of it
