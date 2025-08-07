@@ -1,4 +1,17 @@
-# 2025-07-10
+# 2025-08-07
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * 
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * 
+  * Pull Requests
+    * 
+* AOB
+  * 
+
+# 2025-07-24
 
 * What's the state?
   * New members (here: focus on companies and projects)
