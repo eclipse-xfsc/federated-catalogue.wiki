@@ -1,3 +1,8 @@
+# 2025-08-21
+
+* Meeting cancelled, due to lack of participation (only Paul und Denis were present)
+* We will be returning to our regular schedule, so the next meeting will take place on the 28th of August 
+
 # 2025-08-07
 
 * Meeting cancelled, due to lack of participation (only Paul und Denis were present)
