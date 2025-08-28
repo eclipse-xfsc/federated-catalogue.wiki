@@ -1,11 +1,23 @@
+# 2025-08-28
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+  * Pull Requests
+    * Dependency bumps via bot: #38, #39, #41 old, #43 and #44 new.  Denis will check them and will accept some of them.
+* AOB
+  * Materna made, for the CO2for-IT forestry dataspace project, a modification that accepts Loire Participant credentials.
+  * FACIS: draft of the Digital Contracting Service specification is being finalized.  XFSC Catalogue will play a role for the contract template repository plus possibly further components. The specification focuses on functional and non-functional requirements but recommends the XFSC Catalogue as an implementation of part of these requirements.
+
 # 2025-08-21
 
-* Meeting cancelled, due to lack of participation (only Paul und Denis were present)
+* Meeting cancelled, due to lack of participation (only Paul and Denis were present)
 * We will be returning to our regular schedule, so the next meeting will take place on the 28th of August 
 
 # 2025-08-07
 
-* Meeting cancelled, due to lack of participation (only Paul und Denis were present)
+* Meeting cancelled, due to lack of participation (only Paul and Denis were present)
 
 # 2025-07-24
 
