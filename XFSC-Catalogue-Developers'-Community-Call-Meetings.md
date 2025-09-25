@@ -1,3 +1,48 @@
+# 2025-09-25
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * [licenses of dependencies](https://github.com/eclipse-xfsc/federated-catalogue/issues/45)
+    * [legal documentation](https://github.com/eclipse-xfsc/federated-catalogue/issues/46)
+  * Pull Requests
+    * Dependency bumps via bot:
+      * #48 (neosemantics: to be addressed in FACIS implementation contract because that's got the graph backend in its scope)
+      * #49, #50, #52 (whereas sprint-boot-starter-parent was already bumped to 3.5.5 by #44), #53
+* AOB
+  * in FACIS, Fraunhofer FIT will be contracted during October to specify up-to-date requirements for the Catalogue.  These will include:
+    * improvements that make the Catalogue easier to use according to the requirements for the Digital Contracting Service, [whose implementation is now being tendered](https://www.facis.eu/press-release-tender-digital-contracting-service/) and whose Template Repository component will be required to use the XFSC Catalogue.
+    * general improvements that make the Catalogue easier to be integrated into workflows defined using the XFSC Orchestration Engine
+    * Gaia-X Loire release (plus, if applicable, any updates expected for the late-2025 Danube release)
+    * but at the same making the trust anchor mechanism rely not exclusively on Gaia-X
+    * switchable graph database backend (fixing Neo4j including correct URI support, plus RDF triple store/SPARQL via #47)
+    * ensuring a smoother bot-triggered bumping of dependencies (currently, many dependabot-generated pull requests fail)
+    * This community is welcome to suggest any further requirements we know from our application scenarios.
+
+# 2025-09-11
+
+Christoph on FACIS: initial intro about new Catalogue specification contract; update in 2 weeks
+
+strong points:
+topic is of significant importance and corresponds closely to present needs in the field , as it addresses a central challenge in dataspaces, namely the discoverability of and trust in services and data.
+tackles the important challenge of service discovery in decentralized dataspace environments, which is increasingly relevant given the growing adoption of European data initiatives and federated data architectures
+fully implemented, tested system with real−world deployment in the German Culture Dataspace, underlining its maturity and facilitating its transition from research to practice. The system has undergone comprehensive testing including functional, performance, and security evaluation against 151 requirements.
+modular design with clear separation of concerns ( lifecycle management, schema management, verification, and querying) demonstrates solid software engineering practices
+sound technical design, relying on widely adopted web and data standards, which enhances its robustness and interoperability.
+integration with established standards like W3C Verifiable Credentials and DCAT shows appropriate use of existing technologies
+clearly written, logically structured, and supported by appropriate figures that facilitate comprehension
+weak points:
+Although the related work section is comprehensive, it remains largely descriptive ; a more systematic comparison, ideally presented in tabular form, would help to highlight more explicitly the distinctive contributions of XFSC in relation to existing catalogue solutions.
+fails to justify why renowned approaches (e.g., Semantic Web service annotation approaches for service description leveraging mature ontologies such as OWL−S) are inadequate for the stated problem. This conceptual gap undermines the entire premise.
+Despite extensive claims about performance and scalability ("scales to large numbers of records," "powerful and efficient semantic queries"), the paper does not provide any quantitative data. The authors mention the usage of Gatling for load testing and scalability experiments but present no numerical results, performance metrics, or comparative analyses.
+The system essentially integrates existing technologies (Neo4j, SHACL validation, Verifiable Credentials) but the contributions (in terms of algorithmic innovations, theoretical advances, or novel methodologies) are difficult to grasp --> identify novel contributions beyond system integration.
+The paper lacks comparative evaluation against alternative solutions, user studies, or empirical analysis of the system effectiveness in real−world scenarios. Indeed, the evaluation is primarily internal testing rather than scientific assessment.
+The paper does not discuss the relationship with DLT/Blockchain technologies, despite the strong overlap in requirements ( decentralization, trust, metadata integrity, use of verifiable credentials ) . There is no reflection on potential synergies, differences, or complementarities.
+The discussion of limitations is adequate, but the analysis could be further strengthened by a deeper reflection on the trade−offs of decentralization, in particular the choice between crawling and push−based approaches, as well as the dependency on outdated EDC versions.
+While the quality of the English is high, certain sentences are overly long and could be streamlined to improve readability.
+Figure captions could be expanded to make them more self−explanatory and accessible without requiring detailed reference to the main text.
+
 # 2025-08-28
 
 * What's the state?
