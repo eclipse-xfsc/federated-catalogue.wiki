@@ -1,3 +1,15 @@
+# 2025-10-09
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+  * Pull Requests
+    * Dependency bumps via bot:
+
+* AOB
+  * FACIS Federated Architecture Patterns: please vote
+
 # 2025-09-25
 
 * What's the state?
