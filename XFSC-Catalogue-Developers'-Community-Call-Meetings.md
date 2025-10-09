@@ -3,12 +3,15 @@
 * What's the state?
   * New members (here: focus on companies and projects)
   * Open issues (in progress)
+    * #46 (README/CONTRIBUTING compliance, to which PR #54 was related) closed
+    * #45 (due diligence) still in discussion
   * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
   * Pull Requests
-    * Dependency bumps via bot:
-
+    * #54 (README compliance) merged
 * AOB
-  * FACIS Federated Architecture Patterns: please vote
+  * FACIS Federated Architecture Patterns – [please vote for the following ones](https://www.facis.eu/vote-propose-faps/):
+    * Decentralized Catalogue Management
+    * IoT AI
 
 # 2025-09-25
 
