@@ -9,7 +9,7 @@
   * Pull Requests
     * #54 (README compliance) merged
 * AOB
-  * FACIS Federated Architecture Patterns – [please vote for the following ones](https://www.facis.eu/vote-propose-faps/):
+  * FACIS Federated Architecture Patterns – [please vote for the following ones](https://www.facis.eu/vote-propose-faps/) until 17 October:
     * Decentralized Catalogue Management
     * IoT AI
 
