@@ -1,3 +1,25 @@
+# 2025-11-06
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+  * Pull Requests
+* AOB
+  * FACIS
+  * Please [vote for the XFSC Toolbox to become part of the Deutschland-Stack](https://gitlab.opencode.de/dstack/d-stack-home/-/issues/170).  Before, [register here](https://opencode.de/de/registrieren).
+
+# 2025-10-23
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+  * Pull Requests
+* AOB
+  * FACIS
+    * Catalogue extension specification: trust framework support will no longer be hard-coded into the Catalogue, but there'll be an external interface to plug arbitrary trust frameworks / compliance services into.  The Catalogue will also manage the lifecycle of unverified credentials.
+
 # 2025-10-09
 
 * What's the state?
