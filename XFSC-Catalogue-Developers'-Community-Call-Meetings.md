@@ -4,10 +4,17 @@
   * New members (here: focus on companies and projects)
   * Open issues (in progress)
   * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * #56 
+      * Denis will look into it
+    * #45
+      * We have direct dependencies to neo4j
+      * There are special cases where EPL and GPL 3 can be combined, but we are no licensiing experts
+        * Point out the issue to Lauresha, get approval to remove Neo4j (and possibly exchange with RDF Triple store)
   * Pull Requests
 * AOB
   * FACIS
   * Please [vote for the XFSC Toolbox to become part of the Deutschland-Stack](https://gitlab.opencode.de/dstack/d-stack-home/-/issues/170).  Before, [register here](https://opencode.de/de/registrieren).
+  * Pipeline for creation of architecture document from GitHub is being restored, PR will follow 
 
 # 2025-10-23
 
