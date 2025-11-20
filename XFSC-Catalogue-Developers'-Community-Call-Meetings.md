@@ -1,3 +1,30 @@
+# 2025-11-20
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * #45: question "how deeply is Neo4j integrated, and what licensing implications does this have?" still in clarification.
+  * Pull Requests
+    * Denis [updated Spring Boot dependencies](https://github.com/eclipse-xfsc/federated-catalogue/pull/58) and [other dependencies](https://github.com/eclipse-xfsc/federated-catalogue/pull/59)
+    * Denis [made graph database switchable](https://github.com/eclipse-xfsc/federated-catalogue/pull/60); discussing [implications on original RDF triple store PR](https://github.com/eclipse-xfsc/federated-catalogue/pull/47#issuecomment-3557862449)
+    * Dependency bumps: let's, for now, touch
+      * neither the Neo4j dependency (#65) – it might break a lot of things,
+      * nor Kotlin (#63 and #64) – unclear whether required; cf. #47.
+* AOB
+  * FACIS
+    * Catalogue enhancement spec is done, will be tendered by eco in a few days.  Summary of functional requirements:
+      * Asset Management: asset creation, IRI assignment, metadata enrichment
+      * Claim Extraction to the Graph Database: extraction from credentials as well as non-credentials, protected namespace
+      * Switchable Graph Database Backends: switchable openCypher and SPARQL-star support, linking claims to credentials, query language parameterization
+      * Access Control: role-based access control, credentials-based role assertions
+      * Lifecycle and Storage: asset lifecycle including versioning and provenance, audit logs, non-RDF schemas, schema versioning, human-readable assets, no forced schema validation
+      * Compliance, Trust, and Validation: external trust framework (including Gaia-X), on-demand schema validation
+      * Administration User Interface
+    * this week and next week: starting specification of the Decentralized Catalogue Management (DCM) Federated Architecture Pattern (FAP)
+  * Please [vote for the XFSC Toolbox to become part of the Deutschland-Stack](https://gitlab.opencode.de/dstack/d-stack-home/-/issues/170).  Before, [register here](https://opencode.de/de/registrieren).
+  * Pipeline for creation of architecture document from GitHub is being restored, PR will follow 
+
 # 2025-11-06
 
 * What's the state?
