@@ -1,3 +1,21 @@
+# 2025-12-04
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * #45: question "how deeply is Neo4j integrated" clarified internally, now checking with XFSC project lead Lauresha Toska
+  * Pull Requests
+* AOB
+  * FACIS
+    * specifications out for tender:
+      * Lot: Federation Architecture Pattern IoT & AI (FACIS.FAP_IoT_AI)
+      * Lot: Federation Architecture Pattern Decentralized Catalogue Management (FACIS.FAP_DCM): extending one catalog (XFSC or different) to harvest/crawl metadata from other remote catalogues, includes schema mapping (either simple RDF filtering, or AI-driven translation with a prompt library)
+      * Lot: Federated Catalogue Enhancements (FACIS.FCE): already received a handful technical bidders' questions.  Further work on the Architecture Document pipeline will be part of this implementation contract.
+      * Lot: EasyStack Builder (FACIS.ESB_ICAM)
+      * Lot: Digital Contracting Service (DCS): Catalogue will serve as Template Repository, but the corresponding Catalogue requirements are part of FACIS.FCE (see above)
+  * Please [vote for the XFSC Toolbox to become part of the Deutschland-Stack](https://gitlab.opencode.de/dstack/d-stack-home/-/issues/170).  Before, [register here](https://opencode.de/de/registrieren).
+
 # 2025-11-20
 
 * What's the state?
