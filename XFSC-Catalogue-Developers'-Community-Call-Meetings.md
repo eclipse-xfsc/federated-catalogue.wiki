@@ -1,3 +1,21 @@
+# 2025-12-18
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * #45: question "how deeply is Neo4j integrated" clarified internally, now checking with XFSC project lead Lauresha Toska (sent reminder)
+  * Pull Requests
+* AOB
+  * Should the Catalogue support [GQL](https://en.wikipedia.org/wiki/Graph_Query_Language) as the new standardized property graph query language?
+    * Not explicitly required in the recent FACIS.FCE specification
+    * But [we are getting large parts of GQL for free with Neo4j](https://neo4j.com/docs/cypher-manual/current/appendix/gql-conformance/)
+    * Also promising: [Apache AGE Graph Database for PostgreSQL](https://age.apache.org/) would enable us to give up the separation between relational DB for asset lifecycle data and graph database for the full metadata.
+  * FACIS
+    * eco is evaluating the offers submitted to the tenders mentioned here in earlier meetings.
+  * Please [vote for the XFSC Toolbox to become part of the Deutschland-Stack](https://gitlab.opencode.de/dstack/d-stack-home/-/issues/170).  Before, [register here](https://opencode.de/de/registrieren).
+  * Next call on 15 January
+
 # 2025-12-04
 
 * What's the state?
