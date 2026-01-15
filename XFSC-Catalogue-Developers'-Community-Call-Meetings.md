@@ -1,3 +1,16 @@
+# 2026-01-15
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+  * Pull Requests
+* AOB
+  * FACIS
+    * Contractor for FCE is on board and will join these meetings.
+    * No update regarding contractor for FAP DCM.
+  * Please [vote for the XFSC Toolbox to become part of the Deutschland-Stack](https://gitlab.opencode.de/dstack/d-stack-home/-/issues/170).  Before, [register here](https://opencode.de/de/registrieren).
+
 # 2025-12-18
 
 * What's the state?
