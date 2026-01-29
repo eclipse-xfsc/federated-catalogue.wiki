@@ -1,3 +1,25 @@
+# 2026-01-29
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+    * MSG as contractor for FCE
+    * Experience with XFSC Catalogue from Gaia-X 4 Future Mobility Projects
+    * Today Andreas Kahmann joined the call, but in the future, also more technical colleagues might join
+  * Open issues (in progress)
+    * none
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * none
+  * Pull Requests
+    * Paul will send the link to the [Dual Graph Database](https://github.com/eclipse-xfsc/federated-catalogue/pull/60) to Andreas
+* AOB
+  * FACIS
+    * Paul/Christoph offer support for questions regarding FCE/DCM specification
+    * MSG / ECO are still discussing if the work on FCE will happen directly on this repository
+    * What is the state regarding the licensing issue with Neo4j?
+      * Check with ECO
+    * There is a wish for some exchange with the work on the DCM specification (maybe also DCS) to avoid "parallel" implementations
+      * Could happen either in this call or ECO should organize some exchange between the contractors
+
 # 2026-01-15
 
 * What's the state?
