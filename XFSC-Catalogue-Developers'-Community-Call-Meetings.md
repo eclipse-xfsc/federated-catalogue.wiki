@@ -1,3 +1,29 @@
+# 2026-02-12
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+    * Melanie Friedrich from T-Systems, working on the SIMPL project
+    * Sven Lindner from MSG, Technical PO for FCE
+    * Eric Nowak from MSG, Developer for FCE
+    * Steven Schwenke, Tech Lead for FCE
+  * Open issues (in progress)
+    * #45
+      * MSG working on technical analysis regarding Neo4j licensing / dependencies
+      * Maybe replacing Neo4j with another solution (e.g., Apache AGE) might be a valid approach
+    * #57 DSSC Toolbox
+      * Christoph and Paul will resume this issue with further colleagues
+    * #66 Gaia-X Software Toolkit
+      * XFSC Catalogue should be added, examples of how the submission should look like can be found in the comments [here](https://gitlab.com/gaia-x/gaia-x-community/open-source-community/-/issues/3)
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * none
+  * Pull Requests
+    * Depandabot PRs
+      * Who cares for Depandabot PRs?
+        * In theory, community work, but up to now, mainly Denis has taken care of them
+      * How messy are the remaining open PRs?
+        * Not sure, but not all suggestions of Depandabot are necessarily trivial. Some are also not relevant since they don't change anything
+
+
 # 2026-01-29
 
 * What's the state?
