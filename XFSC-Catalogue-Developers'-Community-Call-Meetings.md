@@ -1,3 +1,31 @@
+# 2026-02-26
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * #45 Neo4j dependency investigation in good progress
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * none
+  * Pull Requests
+    * [#69](https://github.com/eclipse-xfsc/federated-catalogue/pull/69) was merged, addressing [Enhancement CAT-FR-CO-01 - Remove hard-coded Gaia-X dependency](https://github.com/eclipse-xfsc/federated-catalogue/pull/69/changes#top) – breaking change – and the related documentation in [the Architecture Document](https://github.com/eclipse-xfsc/docs/pull/9)
+      * all features from the FCE specification will form a new release
+    * [#71](https://github.com/eclipse-xfsc/federated-catalogue/pull/71/changes) ready for merge in next JF with Eco
+    * we also noted https://github.com/eclipse-xfsc/docs/pull/7 in the Architecture Document
+  * AOB
+    * What's the position of the Catalogue in the overall ecosystem?
+      * [Gaia-X perspective](https://docs.gaia-x.eu/technical-committee/architecture-document/25.11/trust_framework_architecture/#definitions)
+      * XFSC/FACIS perspective: Gaia-X approach is useful in some context, but out of scope in some other contexts (e.g., the XFSC Catalogue is also used as a contract template repository for the Digital Contracting Service).
+      * There is also the [Eclipse Dataspace Working Group](https://dataspace.eclipse.org/), of which XFSC is not formally a project, but which works on specifications that are also of interest to the XFSC Catalogue
+      * productive usage?
+        * Catalogue is part of Simpl-Open, which itself is not yet running in production environments
+        * pre-productive usage of XFSC Catalogue (integrated with EDC Connector) in [German Culture Dataspace](https://github.com/Fraunhofer-FIT-DSAI/drkultur-edc)
+          * EDC's Federated Catalogue extension only speaks simple DCAT, no validation against extensible schemas
+            * we are not aware of it being used widely.  E.g., Catena-X follows a different approach for performance reasons
+          * Simpl-Open also has an EDC↔XFSC connection (the need for this mainly came from policy bindings): create resource description VC (but without access information)
+          * Gaia-X 4 ROMS project had an EDC↔XFSC integration
+    * MSG planning that one person also becomes a Committer
+    * Kubernetes cluster for testing: MSG will check with Eco in their JF next week
+
 # 2026-02-12
 
 * What's the state?
@@ -17,12 +45,11 @@
   * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
     * none
   * Pull Requests
-    * Depandabot PRs
-      * Who cares for Depandabot PRs?
+    * Dependabot-generated PRs
+      * Who cares for Dependabot PRs?
         * In theory, community work, but up to now, mainly Denis has taken care of them
       * How messy are the remaining open PRs?
-        * Not sure, but not all suggestions of Depandabot are necessarily trivial. Some are also not relevant since they don't change anything
-
+        * Not sure, but not all suggestions of Dependabot are necessarily trivial. Some are also not relevant since they don't change anything
 
 # 2026-01-29
 
