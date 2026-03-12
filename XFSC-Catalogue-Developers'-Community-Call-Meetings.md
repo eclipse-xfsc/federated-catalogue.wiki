@@ -1,3 +1,53 @@
+# 2026-03-12
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * #45 Neo4j dependency investigation progress
+		  * Andreas Weiss thinks Neo4j dependency needs to be removed
+			  * This is not part of the SRS, so MSG will not implement this
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * none
+  * Open Pull Requests
+	  * [#74] Enhancement CAT-FR-GD-06 - query validation
+		  * Reject wrong-language queries (SPARQL on Neo4j, openCypher on Fuseki)
+    * [#75] Bugfix for signature verification + add trust server mock (test infrastructure)
+		  * bumped uni-resolver-client to new version
+			* disable signature checks by default
+		* [#76] Fix: replace wrong default parameter for schema verification
+		  * fixed wrong default value in openapi.yml, which caused non-requested schema verifications
+		* [#77] Enhancement CAT-FR-GD-07 - switchable graph db
+		  * enable configurable graph database backend selection via graphstore.impl property
+		* [#78] Enhancement CAT-FR-GD-08 - RDF-star Credential Claims Storage
+		  * Added new test methods to verify credential claim storage as RDF-star wrapped statements
+		* [#79] Enhancement CAT-FR-AM-01: non-RDF asset creation
+		  * Extends the /self-descriptions endpoint to accept non-RDF file uploads alongside existing RDF/JSON-LD Self-Descriptions
+		* [#80] Enhancement [CAT-FR-GD-09] Enforces protected RDF namespace filtering
+		  * Implements protected namespace filtering to prevent external actors from injecting internal catalogue metadata into the graph store
+		* [#82] Enhancement CAT-FR-AC-01 - Access Control
+		  * added new keycloak roles to enable fine-grained permissions for asset manegement
+  * Closed Pull Requests 
+    * [#71] Fix docker compose and enable hot-reloading
+		  * updated docker and docker-compose file
+			* added hot-reload development setup
+    * [#72] Enhancement CAT-FR-GD-03 - graph database backend
+		  * added new test methods for Fuseki test infrastructure
+    * [#73]	Enhacement CAT-FR-SF-04 - Disable validation against SHACL schemas on upload	
+		  * Removes forced validation against stored SHACL schemas when uploading assets
+			* VerificationService has been refactored with an option to enable/disable automatic SHACL validation via the verifySchema property
+  * AOB
+    * How to get the committer role?
+		  * Paul explained the process, unclear who initiates it (ECO or Christoph/Paul)
+			* Update: Christoph initiated the process
+		* Relation between exising issues and SRS
+		  * SRS might be based on existing issues, so new PRs might close these if linked
+		* Who is active on the repository?
+		  * Mostly people who use the XFSC Catalogue in a project-related context
+			* Christoph / Paul keep an overview, but are not involved on a technical level
+			* Denis answeres technical questions when his capacity allows
+			* ECO probably on a "project management level", so not involved on any technical disscussions, but makes sure the SRS are being fulfilled
+
+
 # 2026-02-26
 
 * What's the state?
