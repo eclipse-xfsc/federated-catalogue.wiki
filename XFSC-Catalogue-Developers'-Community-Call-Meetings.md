@@ -1,3 +1,18 @@
+# 2026-03-26
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * #45 Neo4j dependency investigation progress
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * none
+  * Open Pull Requests
+  * Closed Pull Requests 
+  * AOB
+    * How to get the committer role?
+      * Paul explained the process, unclear who initiates it (ECO or Christoph/Paul)
+        * Update: Christoph initiated the process; any committer can do it
+
 # 2026-03-12
 
 * What's the state?
