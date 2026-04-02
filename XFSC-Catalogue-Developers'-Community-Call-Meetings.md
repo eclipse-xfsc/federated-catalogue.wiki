@@ -3,15 +3,27 @@
 * What's the state?
   * New members (here: focus on companies and projects)
   * Open issues (in progress)
-    * #45 Neo4j dependency investigation progress
+    * #45 Neo4j dependency investigation progress – [new comment summarizing discussion during this meeting](https://github.com/eclipse-xfsc/federated-catalogue/issues/45#issuecomment-4134257392)
   * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
-    * none
+    * [#84 awesome-europe listing](https://github.com/eclipse-xfsc/federated-catalogue/issues/84)
   * Open Pull Requests
-  * Closed Pull Requests 
-  * AOB
-    * How to get the committer role?
-      * Paul explained the process, unclear who initiates it (ECO or Christoph/Paul)
-        * Update: Christoph initiated the process; any committer can do it
+    * [#89 CAT-FR-GD-01 part 2/3 - JWT format detection and credential verification support (Loire compliance)](https://github.com/eclipse-xfsc/federated-catalogue/pull/89)
+    * [#90: introduction of Hibernate/JPA to handle versioning in multiple places](https://github.com/eclipse-xfsc/federated-catalogue/pull/90)
+  * Closed Pull Requests
+    * [#74](https://github.com/eclipse-xfsc/federated-catalogue/pull/74); see below
+    * [#75](https://github.com/eclipse-xfsc/federated-catalogue/pull/75); see below
+    * [#76](https://github.com/eclipse-xfsc/federated-catalogue/pull/76); see below
+    * [#77](https://github.com/eclipse-xfsc/federated-catalogue/pull/77); see below
+    * [#78](https://github.com/eclipse-xfsc/federated-catalogue/pull/78); see below
+    * [#79](https://github.com/eclipse-xfsc/federated-catalogue/pull/79); see below
+    * [#80](https://github.com/eclipse-xfsc/federated-catalogue/pull/80); see below
+    * [#82](https://github.com/eclipse-xfsc/federated-catalogue/pull/82); see below
+    * [#83 CAT-NFR-01 Naming Refactoring](https://github.com/eclipse-xfsc/federated-catalogue/pull/83)
+    * [#86 CAT-FR-GD-01 Part 1/3 - VC2.0 JWT wrapped](https://github.com/eclipse-xfsc/federated-catalogue/pull/86)
+    * [#87 CAT-FR-SF-01 - Non RDF schema](https://github.com/eclipse-xfsc/federated-catalogue/pull/87)
+    * [#88 CAT-FR-AM-02 Asset IRI Assignment](https://github.com/eclipse-xfsc/federated-catalogue/pull/88)
+* AOB
+  * Committers: Eric approved, Fabian finalizing paperwork
 
 # 2026-03-12
 
@@ -22,7 +34,6 @@
       * Andreas Weiss thinks Neo4j dependency needs to be removed
         * This is not part of the SRS, so MSG will not implement this
   * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
-    * none
   * Open Pull Requests
     * [#74](https://github.com/eclipse-xfsc/federated-catalogue/pull/74) Enhancement CAT-FR-GD-06 - query validation
       * Reject wrong-language queries (SPARQL on Neo4j, openCypher on Fuseki)
