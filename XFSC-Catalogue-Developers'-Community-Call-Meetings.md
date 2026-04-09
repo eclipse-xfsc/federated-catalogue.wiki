@@ -3,7 +3,8 @@
 * What's the state?
   * New members (here: focus on companies and projects)
   * Open issues (in progress)
-    * #45 Neo4j dependency investigation progress – [new comment summarizing discussion during this meeting](https://github.com/eclipse-xfsc/federated-catalogue/issues/45#issuecomment-4134257392)
+    * #45 Neo4j dependency investigation progress
+      * solution: Neo4j support will be dropped, with only Fuseki remaining, but the new graph database abstraction layer is in place, i.e., it will be feasible to integrate any other graph database.
   * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
   * Open Pull Requests
     * Work in progress:
