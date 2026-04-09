@@ -1,3 +1,24 @@
+# 2026-04-09
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * #45 Neo4j dependency investigation progress – [new comment summarizing discussion during this meeting](https://github.com/eclipse-xfsc/federated-catalogue/issues/45#issuecomment-4134257392)
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+  * Open Pull Requests
+    * Work in progress:
+      * versioning (incl. schemas) making good progress; see details about PRs below.
+      * dropping Gaia-X Tagus support
+    * [#96](https://github.com/eclipse-xfsc/federated-catalogue/pull/96) Enhancement [CAT-FR-AU-01] Admin UI
+    * [#95](https://github.com/eclipse-xfsc/federated-catalogue/pull/95) Enhancement CAT-FR-LM-01 - asset versioning
+    * [#93](https://github.com/eclipse-xfsc/federated-catalogue/pull/93) Enhancement CAT-FR-SF-02 - schema versioning
+    * [#92](https://github.com/eclipse-xfsc/federated-catalogue/pull/92) [CAT-FR-GD-01] part 2/3 - JWT format detection and credential verification support (Loire compliance)
+  * Closed Pull Requests
+    * #90 Spring JPA
+    * #91 Hibernate Enverse
+* AOB
+  * re. [FACIS Connect](https://www.facis.eu/event/facis-connect-2026/#agenda), Fraunhofer and MSG are, in principle, interested in hackathons.
+
 # 2026-03-26
 
 * What's the state?
