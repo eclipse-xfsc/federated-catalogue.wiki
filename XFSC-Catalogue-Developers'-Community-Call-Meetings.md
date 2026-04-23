@@ -1,3 +1,21 @@
+# 2026-04-23
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+  * Open issues (in progress)
+    * #45 Neo4j dependency: preparing to get rid of of
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+  * Open Pull Requests
+    * Work in progress:
+      * getting ready for upstream repo:
+        * LM-03 "created/modified" metadata for auditing entities 
+        * SF-03 human/machine asset linking
+        * AU-01 admin interface incl. uptime and dashboard
+      * GD-02 claim extraction from non RDF
+      * trust frameworks beyond Gaia-X in early stage; not yet approached by DCS re. compliance of contract templates
+* AOB
+  * re. [FACIS Connect](https://www.facis.eu/event/facis-connect-2026/#agenda), eco will get back to MSG and Fraunhofer 
+
 # 2026-04-09
 
 * What's the state?
