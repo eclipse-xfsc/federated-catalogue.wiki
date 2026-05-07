@@ -6,6 +6,7 @@
       * given the Catena-X / EDC foundation, what's the potential benefit of the XFSC Catalogue? – Christoph Lange: might argue like we tried [towards the scientific community](https://arxiv.org/abs/2501.14473) ("trustable semantic metadata")
   * Open issues (in progress)
     * #45 Neo4j dependency: preparing to get rid of it
+    * [#94 Distributed query between two FC instances fails due to CSRF](https://github.com/eclipse-xfsc/federated-catalogue/issues/94)
   * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
     * Forthcoming issues: requirements
     * CO-03
@@ -20,10 +21,11 @@
     * [LM-04 Asset Lifecycle Management](https://github.com/eclipse-xfsc/federated-catalogue/pull/114)
     * [remove Tagus support](https://github.com/eclipse-xfsc/federated-catalogue/pull/98)
     * [LM-02 Audit Logs](https://github.com/eclipse-xfsc/federated-catalogue/pull/107)
-    * [GD-02 non-RDF claim extraction](https://github.com/eclipse-xfsc/federated-catalogue/pull/108)
-    * [SF-03 Asset LinkingAudit Logs](https://github.com/eclipse-xfsc/federated-catalogue/pull/107)
+    * [GD-02 non-RDF claim extraction](https://github.com/eclipse-xfsc/federated-catalogue/pull/108) and #110
+    * [SF-03 Asset Linking](https://github.com/eclipse-xfsc/federated-catalogue/pull/109)
 * AOB
-  * re. [FACIS Connect](https://www.facis.eu/event/facis-connect-2026/#agenda), eco will get back to MSG and Fraunhofer 
+  * preparatory discussions for [FACIS Connect](https://www.facis.eu/event/facis-connect-2026/#agenda)
+  * discussion about catalogue entries that are not visible for everyone, vs. selective disclosure of credentials, as once specified (but not published) in the GXFS Portal v2 specification
 
 # 2026-04-23
 
