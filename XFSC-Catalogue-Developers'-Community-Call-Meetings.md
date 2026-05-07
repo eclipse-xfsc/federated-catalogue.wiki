@@ -1,3 +1,26 @@
+# 2026-05-07
+
+* What's the state?
+  * New members (here: focus on companies and projects)
+    * Roland Gude (coac, involved in the Manufacturing-X project [Chem-X](https://www.chem-x.de/))
+      * given the Catena-X / EDC foundation, what's the potential benefit of the XFSC Catalogue? – Christoph Lange: might argue like we tried [towards the scientific community](https://arxiv.org/abs/2501.14473) ("trustable semantic metadata")
+  * Open issues (in progress)
+    * #45 Neo4j dependency: preparing to get rid of of
+  * New issues (check [activity log since last meeting](https://github.com/eclipse-xfsc/federated-catalogue/activity))
+    * Forthcoming issues: requirements
+    * CO-03
+    * CO-04
+    * CO-05
+    * AU-01
+    * AM-03
+  * Open Pull Requests
+  * Closed Pull Requests
+    * [CO-02 Validation Result Storage](https://github.com/eclipse-xfsc/federated-catalogue/pull/111)
+    * [LM-02 Asset Provenance](https://github.com/eclipse-xfsc/federated-catalogue/pull/113)
+    * [LM-04 Asset Lifecycle Management](https://github.com/eclipse-xfsc/federated-catalogue/pull/114)
+* AOB
+  * re. [FACIS Connect](https://www.facis.eu/event/facis-connect-2026/#agenda), eco will get back to MSG and Fraunhofer 
+
 # 2026-04-23
 
 * What's the state?
