@@ -1,5 +1,30 @@
-# 2026-05-07
+# 2026-05-21
+* What's the state?
+  * New members
+    * Martin Prinz, coac, colleague of Roland, Chem-X, Manufacturing-X, system architecture
+  * Open issues
+    * #94 Solution commented by Eric in issue
+  * New issues
+    * Wiki must be updated
+    * QA Phase from ECO begins, new issues will probably arise 
+  * Open Pull Requests
+    * CO-03 (#128)
+    * CO-04 (nearly ready to merge, not yet in this repository)
+  * Closed Pull Requests
+    * CO-01 (#119)
+    * CO-03 (#116, #125) - External Trust Frameworks
+      * VC 2.0 required in "strict mode"
+    * CO-05 (#120)
+    * AU-01 (#126)
+    * AM-03 (#118)
+    * LM-02 (#127, fix)
+* AOB
+  * 15.06. MSG intern end of FCE project
+  * FACIS Connect 09./10. June in Berlin, MSG is participating in the hackathon
+  * How can we foster adoption of the XFSC Catalogue after the FCE implementation
+  * FAP Connector / XFSC integration could be helpful
 
+# 2026-05-07
 * What's the state?
   * New members (here: focus on companies and projects)
     * Roland Gude (coac, involved in the Manufacturing-X project [Chem-X](https://www.chem-x.de/))
