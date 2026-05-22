@@ -1,3 +1,8 @@
+> **Note: Historical Baseline**
+> The performance data below was captured on a Neo4j-only graph store running Java 11 using Gatling, prior to the XFSC
+> era. The current federated-catalogue runs Spring Boot 3.5.7 on Java 21 with Fuseki as the default graph store. These
+> results are retained as a historical reference and have not been re-baselined against the current stack.
+
 We have the following performance requirements
 
 | Acceptance criteria | Resolution/Status |

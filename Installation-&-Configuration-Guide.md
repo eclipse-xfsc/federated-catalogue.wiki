@@ -1,105 +1,189 @@
-Federated Catalogue consists of several components which are deployed in one Kubernetes cluster. The diagram below presents expected deployment scenario where FC is deployed together with other Gaia-X services and integrated with the GXFS Authentication and Authorization Service (AAS) and the GXFS Portal. Both Portal and FC are protected by external IAM system (keycloak from AAS), where FC works as a Resource Server providing requested data to Portal.
+> **Authoritative narrative** — for the deployment view (Kubernetes, container layout,
+> admin setup) see the arc42 document at
+> `github.com/eclipse-xfsc/docs/federated-catalogue/src/docs/architecture/`.
+> For the quickstart (clone, build, run), see [Build & Test Procedures](Build-&-Test-Procedures) and the repo's
+`docker/README.md`.
+> This page is kept as the **detailed configuration-property reference**.
+
+The Federated Catalogue is a Spring Boot service (Java 21, Spring Boot 3.5.7). All settings can be overridden by Spring
+profile properties or by environment variables — the canonical mapping is uppercase with dots and hyphens turned into
+underscores (`datastore.file-path` → `DATASTORE_FILE_PATH`). Secrets must be overridden in production via Kubernetes
+secrets or equivalent.
 
 ![image](uploads/1be927b02c823e642e8d3962696c552b/image.png)
 
+Deployment manifests live under [
+`/deployment`](https://github.com/eclipse-xfsc/federated-catalogue/tree/main/deployment); the Helm chart is at
+`deployment/helm/fc-service`. For local development, the `docker/dev.sh` script wraps a docker-compose stack —
+see [Build & Test Procedures](Build-&-Test-Procedures).
 
-In a simpler scenario FC can be deployed with standalone Keycloak instance and demo-portal Web application provided as part of Catalogue delivery for demonstration purpose. All deployment manifests are located in [`/deployment`](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/tree/main/deployment) folder, they can be used to deploy FC components manually or with Helm tool.
-
-To deploy all services locally, we provide [a docker-compose script and further instructions](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/-/tree/main/docker).
-
-FC consist of one or more FC Server instances and Store layer: Metadata Store (PostgreSQL), GraphDB Store (Neo4j) and Content Store (FileSystem). The Store layer components must be deployed first, then the FC Server component. Number of FC instances can be specified with `replicas` parameter in `fc-deployment.yaml` manifest or can be set dynamically scaling FC deployment. 
+The Catalogue is composed of one or more FC Server instances and a Store layer: Metadata Store (PostgreSQL), Graph
+Store (Fuseki *by default*, or Neo4j), and Content Store (FileSystem for the original VPs and assets). The Store layer
+is brought up before the FC Server. Distributed query across multiple FC instances is supported (see
+`federated-catalogue.query.partners` below).
 
 ### FC configuration parameters
 
-| Property                                              | Description                                      | Default value                     |
-|-------------------------------------------------------|:--------------------------------------------------|:----------------------------------|
-| server.port                                           | Port to access FC application on Web server (Tomcat)  | 8081       |
-|  |  |  |
-| spring.datasource.url      | JDBC url to Metadata Store (PostreSQL) | jdbc:postgresql://localhost:5432/postgres |
-| spring.datasource.username | PostreSQL DB username                  | postgres   |
-| spring.datasource.password | PostreSQL DB password (must be overwritten with k8s secret)          | _postgres_  |
-| spring.transaction.default-timeout | Default timeout on read/write operations with Metadata Store | 10 sec      |
-| spring.security.oauth2.resourceserver.jwt.issuer-uri  | Url to corresponding IAM realm | http://key-server:8080/realms/gaia-x |
-|  |  |  |
-| federated-catalogue.file-store.cached                 | To use caching FileStore implementation or not    | true       |
-| federated-catalogue.file-store.cache-size             | Size of the FileStore cache, if it is enabled    | 128        |
-| federated-catalogue.file-store.schema.location        | Path to relative FileStore Schema content location | schemaFiles    |
-| federated-catalogue.file-store.context-cache.location | Path to relative FileStore Context Cache location | contextCacheFiles | 
-| federated-catalogue.query.partners                    | List of other FC instances to be used in `distributed query` scenario | |
-| federated-catalogue.query.self                        | This FC instance address | http://localhost:${server.port} |
-| federated-catalogue.verification.participant.type     | GAIA-X Participant RDF type declaration           | "https://w3id.org/gaia-x/core#Participant" |
-| federated-catalogue.verification.resource.type        | GAIA-X Resource RDF type declaration             | "https://w3id.org/gaia-x/core#Resource" |
-| federated-catalogue.verification.service-offering.type| GAIA-X Service Offering RDF type declaration      | "https://w3id.org/gaia-x/core#ServiceOffering" |
-| federated-catalogue.verification.semantics            | Switches semantics verification on/off | true |
-| federated-catalogue.verification.schema.              | Switches schema verification on/off    | true |
-| federated-catalogue.verification.vp-signature         | Switches VP signature verification on/off | true |
-| federated-catalogue.verification.vc-signature         | Switches VC signature verification on/off | true |
-| federated-catalogue.verification.signature-verifier   | Selects signature verification implementation (possible values are `local`, `uni-res`) | local |
-| federated-catalogue.verification.did.base-url         | Universal Resolver base url | https://dev.uniresolver.io/1.0 |
-| federated-catalogue.verification.did.cache.size       | Cache size for documents resolved with Universal Resolver | 100 |
-| federated-catalogue.verification.did.cache.timeout    | TTL for cached documents resolved with Universal Resolver | 1H - one hour |
-| federated-catalogue.verification.doc-loader.additional-contexts | Additional contexts to be preloaded for SD processing |  |
-| federated-catalogue.verification.doc-loader.cache-size | Context documents cache size | 500  |
-| federated-catalogue.verification.doc-loader.cache-timeout | TTL for cached context documents | 24H  |
-| federated-catalogue.verification.doc-loader.enable-file   | Enable referencing context documents with `file:` scheme | true  |
-| federated-catalogue.verification.doc-loader.enable-http   | Enable referencing context documents with `http/https:` scheme | true  |
-| federated-catalogue.verification.doc-loader.enable-local-cachhe  | Enable local context documents cache | false  |
-|  |  |  |
-| datastore.file-path                                   | Path to the base FileStore location                   | target |
-|  |  |  |
-| graphstore.uri               | Bolt url to GraphDB Store (Neo4j) | bolt://localhost:7687 |
-| graphstore.user              | Neo4j DB username                 | neo4j                 |
-| graphstore.password          | Neo4j DB password (must be overwritten with k8s secret) | _12345_    |
-|  |  |  |
-| publisher.impl               | Publisher implementation to be used to publish SD events. Possible values:  `none` - publishing disabled, `ces` - SD events are published to Credentials Event Service, `nats` - SD events are published to other FC deployments via NATS message broker | none |
-| publisher.url                | Url where publisher will send SD events, depends on the publisher implementation | nats://localhost:4222 if impl = `nats`, https://ces-v1.lab.gaia-x.eu if impl = `ces` |
-| publisher.subject            | NATS subject where to publish SD events if publisher.impl = `nats`| fc.sd |
-| publisher.instance           | The name of this FC deployment | http://localhost:8081 |
-| publisher.send-content       | Will `nats` publisher send SD content or not | false |
-| publisher.comp-url           | Address of the Compliance service to be used with `ces` publisher | https://compliance.lab.gaia-x.eu/v1/api |
-|  |  |  |
-| subscriber.impl              | Subscriber implementation to be used to subscribe for SD events. Possible values: `none` - subscription disabled, `ces` - FC load SD events from Credentials Event SErvice, `nats` - FC listens for SD events from NATS message broker | none |
-| subscriber.url               | Url of the service where subscriber will listen/fetch for SD events, depends on the subscriber implementation | nats://localhost:4222 if impl = `nats`, https://ces-v1.lab.gaia-x.eu if impl = `ces` |
-| subscriber.subject           | NATS subject to listen for SD events if subscriber.impl = `nats` | fc.sd.* |
-| subscriber.instance          | The name of this FC deployment | http://localhost:8082 |
-| subscriber.stream            | NATS stream to be used if subscriber.impl = `nats` | fc-sd |
-| subscriber.queue             | NATS queue to listen for SD events | sd-processor |
-| subscriber.group             | NATS group to be used | sd-group |
-| subscriber.page-size         | The number of events to load in one request if subscriber.impl = `ces` | 20 |
-| subscriber.fixed-rate        | The delay between requests to external CES instance | 30s |
-| subscriber.verify.semantics  | Require semantic verification when processing CES events | true |
-| subscriber.verify.schema     | Require schema verification when processing CES events | true |
-| subscriber.verify.vp-signature | Require VP signature verification when processing CES events | false |
-| subscriber.verify.vc-signature | Require VC signature verification when processing CES events | false |
-| subscriber.verify.integrity. | Require content integrity verification when processing CES events | true |
-|  |  |  |
-| scheduler.sd.cron.expression | Schedule for SD expiration invalidation | 0 1 0 * * *
-|  |  |  |
-| keycloak.auth-server-url     | Keycloak root url                                       | http://key-server:8080  |
-| keycloak.realm               | Keycloak realm storing authentication & authorization settings | gaia-x           |
-| keycloak.resource            | Client configured in Keycloak to authenticate end users | federated-catalogue     |
-| keycloak.credentials.secret  | Client's secret (must be overwritten with k83 secret)   | _password_              |
+| Property                                                       | Description                                                 | Default value                               |
+|----------------------------------------------------------------|-------------------------------------------------------------|---------------------------------------------|
+| `server.port`                                                  | Port the Tomcat servlet container binds to                  | `8081`                                      |
+| `server.shutdown`                                              | Servlet container shutdown mode                             | `graceful`                                  |
+| `spring.datasource.url`                                        | JDBC URL of the Metadata Store (PostgreSQL)                 | `jdbc:postgresql://localhost:5432/postgres` |
+| `spring.datasource.username`                                   | PostgreSQL username                                         | `postgres`                                  |
+| `spring.datasource.password`                                   | PostgreSQL password (override via k8s secret in production) | _`postgres`_                                |
+| `spring.transaction.default-timeout`                           | Default Metadata Store transaction timeout                  | `10` (seconds)                              |
+| `spring.servlet.multipart.max-file-size` / `.max-request-size` | Multipart upload limits                                     | `10MB`                                      |
+| `spring.threads.virtual.enabled`                               | Use JDK 21 virtual threads                                  | `true`                                      |
+| `spring.security.oauth2.resourceserver.jwt.issuer-uri`         | OAuth2 issuer URI for the JWT resource server               | `http://key-server:8080/realms/gaia-x`      |
 
-Any Catalogue property can be overwritten with environment variable in uppercase form: `datastore.file-path -> DATASTORE_FILE_PATH`, where all separators (dots, hyphens) are substituted with underscores.
+#### Graph store (pluggable: Fuseki default, Neo4j optional)
 
-Any other Spring Boot setting can be also set via profile property and overwritten with environment variable. 
+The active backend is resolved at startup by `RoutingGraphStore`: the persisted admin preference (
+`graphstore.preferred.backend`) first, the configured `graphstore.impl` second, `NONE` last. The admin "Switch Backend"
+action performs a live in-process switch.
+
+| Property                           | Description                                               | Default value              |
+|------------------------------------|-----------------------------------------------------------|----------------------------|
+| `graphstore.impl`                  | Cold-boot backend: `fuseki`, `neo4j`, or `none`           | `fuseki`                   |
+| `graphstore.fuseki.uri`            | Fuseki SPARQL endpoint                                    | `http://localhost:3030/ds` |
+| `graphstore.neo4j.uri`             | Neo4j Bolt URI                                            | `bolt://localhost:7687`    |
+| `graphstore.user`                  | Graph DB username (Neo4j only)                            | `neo4j`                    |
+| `graphstore.password`              | Graph DB password (override via k8s secret in production) | _`neo12345`_               |
+| `graphstore.auto-rebuild-on-empty` | Trigger an automatic rebuild on empty backend at startup  | `false`                    |
+| `graphstore.uri`                   | **Deprecated** single URI fallback for either adapter     | `${graphstore.fuseki.uri}` |
+
+#### File store
+
+| Property                                                | Description                                    | Default value       |
+|---------------------------------------------------------|------------------------------------------------|---------------------|
+| `federated-catalogue.file-store.cached`                 | Enable caching FileStore implementation        | `true`              |
+| `federated-catalogue.file-store.cache-size`             | FileStore cache size                           | `128`               |
+| `federated-catalogue.file-store.schema.location`        | RDF schema definitions used for SD validation  | `schemaFiles`       |
+| `federated-catalogue.file-store.asset.location`         | Non-RDF asset content (PDFs, images, binaries) | `assetFiles`        |
+| `federated-catalogue.file-store.context-cache.location` | Cached JSON-LD context documents               | `contextCacheFiles` |
+| `datastore.file-path`                                   | Base FileStore location on disk                | `target`            |
+
+#### Query
+
+| Property                             | Description                                  | Default value                     |
+|--------------------------------------|----------------------------------------------|-----------------------------------|
+| `federated-catalogue.query.partners` | Other FC instances used in distributed query | _(empty)_                         |
+| `federated-catalogue.query.self`     | This FC instance's external address          | `http://localhost:${server.port}` |
+
+#### Trust frameworks and verification
+
+Verification is organised around **trust-framework bundles**. Enable a framework family by name (declared in the
+bundle's `framework.yaml`); per-framework verification config (trust anchor URL, etc.) lives in the bundle, not here.
+Individual verification steps can be toggled independently.
+
+| Property                                                         | Description                                                                                               | Default value                                                                     |
+|------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
+| `federated-catalogue.enabled-trust-frameworks`                   | Comma-separated framework families to enable (env: `FEDERATED_CATALOGUE_ENABLED_TRUST_FRAMEWORKS=gaia-x`) | _(empty)_                                                                         |
+| `federated-catalogue.verification.semantics`                     | Run RDF semantics validation                                                                              | `true`                                                                            |
+| `federated-catalogue.verification.schema`                        | Run SHACL schema validation                                                                               | `false`                                                                           |
+| `federated-catalogue.verification.vp-signature`                  | Verify VP signature                                                                                       | `false`                                                                           |
+| `federated-catalogue.verification.vc-signature`                  | Verify VC signatures                                                                                      | `false`                                                                           |
+| `federated-catalogue.verification.signature-verifier`            | `uni-res` (delegate to a Universal Resolver) or `local`                                                   | `uni-res`                                                                         |
+| `federated-catalogue.verification.http-timeout`                  | Outbound HTTP timeout in ms (DID resolution, context fetch)                                               | `3000`                                                                            |
+| `federated-catalogue.verification.did.base-url`                  | Universal Resolver base URL                                                                               | `https://dev.uniresolver.io/1.0`                                                  |
+| `federated-catalogue.verification.did.cache.size`                | Resolved-document cache size                                                                              | `100`                                                                             |
+| `federated-catalogue.verification.did.cache.timeout`             | Resolved-document cache TTL                                                                               | `1H`                                                                              |
+| `federated-catalogue.verification.doc-loader.cache-size`         | JSON-LD context cache size                                                                                | `500`                                                                             |
+| `federated-catalogue.verification.doc-loader.cache-timeout`      | JSON-LD context cache TTL                                                                                 | `24H`                                                                             |
+| `federated-catalogue.verification.doc-loader.enable-file`        | Allow `file:` scheme context references                                                                   | `true`                                                                            |
+| `federated-catalogue.verification.doc-loader.enable-http`        | Allow `http(s):` scheme context references                                                                | `true`                                                                            |
+| `federated-catalogue.verification.doc-loader.enable-local-cache` | Use a local context cache                                                                                 | `false`                                                                           |
+| `federated-catalogue.verification.doc-loader.additional-context` | Map of context URLs to fetch URLs (redirects)                                                             | (a few Gaia-X registry mappings)                                                  |
+| `federated-catalogue.verification.protected-namespace.namespace` | Reserved namespace for FC metadata properties                                                             | `https://projects.eclipse.org/projects/technology.xfsc/federated-catalogue/meta#` |
+| `federated-catalogue.verification.protected-namespace.prefix`    | Prefix for the above namespace                                                                            | `fcmeta`                                                                          |
+
+> **DID resolution defaults**: production uses the external Universal Resolver
+> (`signature-verifier: uni-res`). The bundled docker-compose stack ships a local
+> `did-server` (nginx) and overrides `signature-verifier: local` for self-contained
+> dev — see `docker/dev.env` and `docker/docker-compose.yml`.
+
+#### RDF and asset content types
+
+| Property                                                  | Description                                                 | Default value                                                                                                                                                                        |
+|-----------------------------------------------------------|-------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `federated-catalogue.scope`                               | Catalogue scope marker                                      | `runtime`                                                                                                                                                                            |
+| `federated-catalogue.rdf.content-types`                   | Accepted RDF / VC / VP content types                        | `application/ld+json`, `application/vc+ld+json`, `application/vp+ld+json`, `application/vc+jwt`, `application/vp+jwt`, `text/turtle`, `application/n-triples`, `application/rdf+xml` |
+| `federated-catalogue.assets.human-readable-content-types` | Content types treated as human-readable assets              | `application/pdf`, MS Word, `text/html`, `text/plain`                                                                                                                                |
+| `federated-catalogue.validation.max-assets-per-request`   | Max asset IDs accepted in a single `validateAssets` request | `20`                                                                                                                                                                                 |
+
+#### Publisher / Subscriber (SD events)
+
+| Property                         | Description                                          | Default value                                                                      |
+|----------------------------------|------------------------------------------------------|------------------------------------------------------------------------------------|
+| `publisher.impl`                 | `none`, `ces` (Credentials Event Service), or `nats` | `none`                                                                             |
+| `publisher.url`                  | Target URL — depends on impl                         | `https://ces-v1.lab.gaia-x.eu` (when `ces`); `nats://localhost:4222` (when `nats`) |
+| `publisher.subject`              | NATS subject when `nats`                             | `fc.sd`                                                                            |
+| `publisher.instance`             | Name/address of this FC deployment                   | `http://localhost:8081`                                                            |
+| `publisher.send-content`         | Include SD content in NATS events                    | `false`                                                                            |
+| `publisher.comp-url`             | Compliance service URL (with `ces` publisher)        | `https://compliance.lab.gaia-x.eu/v1/api`                                          |
+| `subscriber.impl`                | `none`, `ces`, or `nats`                             | `none`                                                                             |
+| `subscriber.url`                 | Source URL — depends on impl                         | `https://ces-v1.lab.gaia-x.eu`                                                     |
+| `subscriber.page-size`           | Events fetched per CES request                       | `20`                                                                               |
+| `subscriber.fixed-rate`          | Delay between CES poll requests                      | `30s`                                                                              |
+| `subscriber.verify.semantics`    | Re-run semantics verification on incoming events     | `true`                                                                             |
+| `subscriber.verify.schema`       | Re-run schema verification on incoming events        | `true`                                                                             |
+| `subscriber.verify.vp-signature` | Re-run VP signature verification on incoming events  | `false`                                                                            |
+| `subscriber.verify.vc-signature` | Re-run VC signature verification on incoming events  | `false`                                                                            |
+| `subscriber.verify.integrity`    | Verify content integrity on incoming events          | `true`                                                                             |
+
+#### Scheduler
+
+| Property                          | Description                                            | Default value |
+|-----------------------------------|--------------------------------------------------------|---------------|
+| `scheduler.asset.cron.expression` | Cron expression for asset / SD expiration invalidation | `0 1 0 * * *` |
+| `scheduler.schema.init-delay`     | Initial delay (ms) before schema loader runs           | `10000`       |
+
+#### Identity & access management (Keycloak)
+
+| Property                      | Description                                                 | Default value                |
+|-------------------------------|-------------------------------------------------------------|------------------------------|
+| `keycloak.auth-server-url`    | Keycloak root URL                                           | `http://key-server:8080`     |
+| `keycloak.realm`              | Keycloak realm                                              | `gaia-x`                     |
+| `keycloak.resource`           | Keycloak client ID                                          | `federated-catalogue`        |
+| `keycloak.credentials.secret` | Keycloak client secret (env: `KEYCLOAK_CREDENTIALS_SECRET`) | _(empty — must be provided)_ |
+
+#### Admin dashboard
+
+| Property                                     | Description                                 | Default value                 |
+|----------------------------------------------|---------------------------------------------|-------------------------------|
+| `admin.dashboard.keycloak-auth-server-url`   | Keycloak URL surfaced in the admin UI       | `${keycloak.auth-server-url}` |
+| `admin.dashboard.keycloak-realm`             | Keycloak realm surfaced in the admin UI     | `${keycloak.realm}`           |
+| `admin.dashboard.keycloak-admin-console-url` | External link to the Keycloak admin console | _(empty)_                     |
+| `admin.dashboard.file-store-path`            | File-store path surfaced in the admin UI    | `${datastore.file-path}`      |
 
 ### Logging Settings
 
-The application use `Slf4j` logging framework with `logback` implementation. Root logging level set to `INFO`, increased logging level set to the following loggers: 
-| Logger                       | Description                         | Level                     |
-|------------------------------|:------------------------------------|:--------------------------|
-| eu.gaiax.difs.fc             | Catalogue application logger        | DEBUG                     |
-| org.springframework.web      | Spring MVC logger                   | DEBUG                     |
-| org.springframework.security | Spring Security logger              | DEBUG                     |
+The application uses `Slf4j` with the `logback` implementation. Root logging level is `INFO`. Defaults:
 
-As with any other settings, any logger can be customized with environment variables:
+| Logger                    | Description                  | Level   |
+|---------------------------|------------------------------|---------|
+| `eu.xfsc.fc`              | Catalogue application logger | `DEBUG` |
+| `org.springframework.web` | Spring MVC logger            | `DEBUG` |
+
+> **Package rename note**: the application package moved from `eu.gaiax.difs.fc` to
+> `eu.xfsc.fc` during the migration to Eclipse XFSC. Override the old logger name only
+> for historical compatibility — it no longer matches any current class.
+
+Any logger can be overridden via environment variables, e.g.:
+
 ```
-            - name: LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_SECURITY
-              value: INFO
+LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB=INFO
 ```
 
-### Monitoring and Metrics collection
+### Monitoring and Metrics
 
-The Service can be managed and monitored via [Spring Actuator endpoints](https://docs.spring.io/spring-boot/docs/current/actuator-api/htmlsingle/). Exposed [Actuator endpoints](http://fc-server.gxfs.dev/actuator) are `/health`, `/info`, `/metrics`, `/prometheus`. To collect application performance metrics with Prometheus the `/prometheus` endpoint should be used.  
+The Service
+exposes [Spring Actuator endpoints](https://docs.spring.io/spring-boot/docs/current/actuator-api/htmlsingle/) by default
+at:
 
+- `/actuator/health`
+- `/actuator/info`
+- `/actuator/graph-rebuild` *(FC-specific — triggers a graph-store rebuild)*
+
+Additional endpoints (`/metrics`, `/prometheus`, `/loggers`, …) can be enabled by extending
+`management.endpoints.web.exposure.include`. The health endpoint exposes details only `when_authorized`.
