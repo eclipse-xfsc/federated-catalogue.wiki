@@ -107,9 +107,9 @@ Minimum operator checklist before promoting to a shared environment:
 
 ## 5. Troubleshooting
 
-| Symptom                              | First thing to check                                                                                                                                   |
-|--------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `/actuator/health` returns `DOWN`    | Check Postgres connectivity (`spring.datasource.url`) and the active graph store URI.                                                                  |
-| JWT auth fails with `401`            | `issuer-uri` matches your Keycloak realm exactly; client secret matches Keycloak; clock skew between FC and Keycloak under 60s.                        |
-| SDs are accepted but not searchable  | The graph store may be empty or out of sync — call `/actuator/graph-rebuild`.                                                                          |
-| Trust framework rejects a credential | Confirm `federated-catalogue.enabled-trust-frameworks` includes the framework family and that the bundle's trust-anchor URL is reachable from the pod. |
+| Symptom                                   | First thing to check                                                                                                                                   |
+|-------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `/actuator/health` returns `DOWN`         | Check Postgres connectivity (`spring.datasource.url`) and the active graph store URI.                                                                  |
+| JWT auth fails with `401`                 | `issuer-uri` matches your Keycloak realm exactly; client secret matches Keycloak; clock skew between FC and Keycloak under 60s.                        |
+| SDs/assetsare accepted but not searchable | The graph store may be empty or out of sync — call `/actuator/graph-rebuild`.                                                                          |
+| Trust framework rejects a credential      | Confirm `federated-catalogue.enabled-trust-frameworks` includes the framework family and that the bundle's trust-anchor URL is reachable from the pod. |

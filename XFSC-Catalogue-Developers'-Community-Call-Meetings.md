@@ -688,7 +688,9 @@
   * New members (here: focus on companies and projects)
   * Open issues (in progress)
   * New issues (check [activity log since last meeting](https://gitlab.eclipse.org/eclipse/xfsc/cat/fc-service/activity))
-    * #260: Both the private and public keys should be stored in the XFSC project and generated using the provided command line. In addition, the public key must be placed in the DID document repository so it can be accessed to validate the signed SD when required. Merge Requests
+      * #260: Both the private and public keys should be stored in the XFSC project and generated using the provided
+        command line. In addition, the public key must be placed in the DID document repository so it can be accessed to
+        validate the signedSD/credentialwhen required. Merge Requests
   * Merge Requests
     * !346 to address #253 approved and merged
 * AOB

@@ -54,14 +54,14 @@ action performs a live in-process switch.
 
 #### File store
 
-| Property                                                | Description                                    | Default value       |
-|---------------------------------------------------------|------------------------------------------------|---------------------|
-| `federated-catalogue.file-store.cached`                 | Enable caching FileStore implementation        | `true`              |
-| `federated-catalogue.file-store.cache-size`             | FileStore cache size                           | `128`               |
-| `federated-catalogue.file-store.schema.location`        | RDF schema definitions used for SD validation  | `schemaFiles`       |
-| `federated-catalogue.file-store.asset.location`         | Non-RDF asset content (PDFs, images, binaries) | `assetFiles`        |
-| `federated-catalogue.file-store.context-cache.location` | Cached JSON-LD context documents               | `contextCacheFiles` |
-| `datastore.file-path`                                   | Base FileStore location on disk                | `target`            |
+| Property                                                | Description                                            | Default value       |
+|---------------------------------------------------------|--------------------------------------------------------|---------------------|
+| `federated-catalogue.file-store.cached`                 | Enable caching FileStore implementation                | `true`              |
+| `federated-catalogue.file-store.cache-size`             | FileStore cache size                                   | `128`               |
+| `federated-catalogue.file-store.schema.location`        | RDF schema definitions used forSD/credentialvalidation | `schemaFiles`       |
+| `federated-catalogue.file-store.asset.location`         | Non-RDF asset content (PDFs, images, binaries)         | `assetFiles`        |
+| `federated-catalogue.file-store.context-cache.location` | Cached JSON-LD context documents                       | `contextCacheFiles` |
+| `datastore.file-path`                                   | Base FileStore location on disk                        | `target`            |
 
 #### Query
 
