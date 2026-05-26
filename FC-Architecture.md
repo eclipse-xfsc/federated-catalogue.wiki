@@ -4,7 +4,8 @@
 
 The Federated Catalogue is a Java / Spring Boot service composed of several Maven modules (`fc-service-api`,
 `fc-service-core`, `fc-service-server`, `fc-service-client`, `fc-graphdb-{neo4j,fuseki}`, `fc-demo-portal`,
-`fc-tools/signer`, `fc-test-support`). It exposes a REST API for managing Verifiable Presentations (Self-Descriptions),
+`fc-tools/signer`, `fc-test-support`). It exposes a REST API for managing Verifiable Presentations (
+Self-Descriptions/credentials),
 persists their metadata in PostgreSQL, stores the original VPs as files, and indexes their claims as RDF in a pluggable
 graph store (Fuseki by default; Neo4j optionally). Authentication runs through an external Keycloak realm. Verification
 is organised around **trust-framework bundles** (e.g. the Gaia-X Loire 2511 ontology) and configurable verification

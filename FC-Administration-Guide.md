@@ -25,7 +25,7 @@ The FC and the demo portal consume two role names from the `gaia-x` realm:
 
 | Role        | Purpose                                                                                                                                    |
 |-------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| `Ro-MU-CA`  | Catalogue user — can register, query, and manage Self-Descriptions through the API and demo portal.                                        |
+| `Ro-MU-CA`  | Catalogue user — can register, query, and manage assets through the API and demo portal.                                                   |
 | `ADMIN_ALL` | Catalogue administrator — additionally has access to the admin dashboard endpoints (graph rebuild, backend switch, file-store inspection). |
 
 <!-- TODO: screenshot — Keycloak "Realm roles" view showing Ro-MU-CA and ADMIN_ALL -->

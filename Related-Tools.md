@@ -19,4 +19,4 @@ Tools that complement the XFSC Federated Catalogue. To propose additions, open a
 ## Community tools
 
 - **Self-Description-Creator** (Gaia-X 4 PLC-AAD project) — https://github.com/GAIA-X4PLC-AAD/self-description-creator (
-  outdated - for VC1.1)
+  outdated - for Gaia-X Tagus (VC1.1))

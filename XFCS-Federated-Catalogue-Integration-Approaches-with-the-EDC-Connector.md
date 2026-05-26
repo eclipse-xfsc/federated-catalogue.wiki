@@ -2,7 +2,8 @@
 
 The phrase *"integrate the Federated Catalogue with the EDC Connector"* covers several genuinely different scenarios.
 Two integrations that share the slogan can disagree on which side issues participant credentials, where
-Self-Descriptions are stored, and how dataspace contracts map onto FC asset records. This page is a starting point for
+Self-Descriptions/Assets/Credentials are stored, and how dataspace contracts map onto FC asset records. This page is a
+starting point for
 that discussion — not a verdict.
 
 ## Questions to settle before picking an integration shape

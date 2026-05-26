@@ -7,7 +7,7 @@ The Federated Catalogue is protected as an **OAuth2 Resource Server** in front o
 Authorization is role-based; roles such as `Ro-MU-CA` and `ADMIN_ALL` are provisioned in Keycloak and consumed by the FC
 and the demo portal.
 
-Self-Description trust is layered on top of HTTP-level auth via a **trust-framework chain**:
+(Verifiable) Credential trust is layered on top of HTTP-level auth via a **trust-framework chain**:
 
 1. **Signature verification** of the Verifiable Presentation and its enclosed Verifiable Credentials (configurable; can
    be delegated to a Universal Resolver or run locally).
