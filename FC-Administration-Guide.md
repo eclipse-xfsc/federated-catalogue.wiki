@@ -17,8 +17,6 @@ the import procedure.
 Admin console URL (local stack): `http://key-server:8080/admin` — requires the `127.0.0.1 key-server` line in
 `/etc/hosts`.
 
-<!-- TODO: screenshot — Keycloak admin console landing page showing the gaia-x realm selected -->
-
 ### Roles
 
 The FC and the demo portal consume two role names from the `gaia-x` realm:
@@ -28,7 +26,6 @@ The FC and the demo portal consume two role names from the `gaia-x` realm:
 | `Ro-MU-CA`  | Catalogue user — can register, query, and manage assets through the API and demo portal.                                                                                                                                           |
 | `ADMIN_ALL` | Catalogue administrator — additionally has access to the admin dashboard endpoints (graph rebuild, backend switch, file-store inspection, trust-framework family/role/bundle-config toggles and overrides, schema-module toggles). |
 
-<!-- TODO: screenshot — Keycloak "Realm roles" view showing Ro-MU-CA and ADMIN_ALL -->
 
 ### Onboarding a user
 
@@ -37,9 +34,6 @@ The FC and the demo portal consume two role names from the `gaia-x` realm:
 3. **Users** → **Add user** — fill username, email, first/last name. Save.
 4. **Credentials** tab → set a password. Disable "Temporary" if you do not want a forced reset on first login.
 5. **Role mapping** → assign `Ro-MU-CA` (standard user) and/or `ADMIN_ALL` (administrator).
-
-<!-- TODO: screenshot — Keycloak "Add user" form -->
-<!-- TODO: screenshot — Role mapping with Ro-MU-CA / ADMIN_ALL assigned -->
 
 ### Client and client secret
 
@@ -50,7 +44,7 @@ match what is supplied to the FC via the `KEYCLOAK_CREDENTIALS_SECRET` environme
 For local docker-compose runs, both sides read the secret from `docker/.env` (or `docker/dev.env`). Rotate the secret by
 regenerating it in Keycloak and updating the env file before restarting `fc-server`.
 
-<!-- TODO: screenshot — Keycloak Clients → federated-catalogue → Credentials tab -->
+Keycloak Clients → federated-catalogue → Credentials tab
 
 ## 2. Runtime health and observability
 
