@@ -23,10 +23,10 @@ Admin console URL (local stack): `http://key-server:8080/admin` — requires the
 
 The FC and the demo portal consume two role names from the `gaia-x` realm:
 
-| Role        | Purpose                                                                                                                                    |
-|-------------|--------------------------------------------------------------------------------------------------------------------------------------------|
-| `Ro-MU-CA`  | Catalogue user — can register, query, and manage assets through the API and demo portal.                                                   |
-| `ADMIN_ALL` | Catalogue administrator — additionally has access to the admin dashboard endpoints (graph rebuild, backend switch, file-store inspection). |
+| Role        | Purpose                                                                                                                                                                                                                            |
+|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Ro-MU-CA`  | Catalogue user — can register, query, and manage assets through the API and demo portal.                                                                                                                                           |
+| `ADMIN_ALL` | Catalogue administrator — additionally has access to the admin dashboard endpoints (graph rebuild, backend switch, file-store inspection, trust-framework family/role/bundle-config toggles and overrides, schema-module toggles). |
 
 <!-- TODO: screenshot — Keycloak "Realm roles" view showing Ro-MU-CA and ADMIN_ALL -->
 
@@ -107,9 +107,10 @@ Minimum operator checklist before promoting to a shared environment:
 
 ## 5. Troubleshooting
 
-| Symptom                                   | First thing to check                                                                                                                                   |
-|-------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `/actuator/health` returns `DOWN`         | Check Postgres connectivity (`spring.datasource.url`) and the active graph store URI.                                                                  |
-| JWT auth fails with `401`                 | `issuer-uri` matches your Keycloak realm exactly; client secret matches Keycloak; clock skew between FC and Keycloak under 60s.                        |
-| SDs/assetsare accepted but not searchable | The graph store may be empty or out of sync — call `/actuator/graph-rebuild`.                                                                          |
-| Trust framework rejects a credential      | Confirm `federated-catalogue.enabled-trust-frameworks` includes the framework family and that the bundle's trust-anchor URL is reachable from the pod. |
+| Symptom                                     | First thing to check                                                                                                                                                                                                                                                                                                                                 |
+|---------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `/actuator/health` returns `DOWN`           | Check Postgres connectivity (`spring.datasource.url`) and the active graph store URI.                                                                                                                                                                                                                                                                |
+| JWT auth fails with `401`                   | `issuer-uri` matches your Keycloak realm exactly; client secret matches Keycloak; clock skew between FC and Keycloak under 60s.                                                                                                                                                                                                                      |
+| SDs/assetsare accepted but not searchable   | The graph store may be empty or out of sync — call `/actuator/graph-rebuild`.                                                                                                                                                                                                                                                                        |
+| Trust framework rejects a credential        | Confirm `federated-catalogue.enabled-trust-frameworks` includes the framework family and that the bundle's trust-anchor URL is reachable from the pod.                                                                                                                                                                                               |
+| Compliance call hits an unexpected endpoint | A runtime override may be active. Call `GET /admin/trust-frameworks` and inspect each bundle's `effectiveConfig` / `overriddenFields`; revert a single field via `PATCH /admin/trust-frameworks/bundles/{bundleId}` with the field set to JSON `null`, or wipe all overrides for the bundle via `DELETE /admin/trust-frameworks/bundles/{bundleId}`. |

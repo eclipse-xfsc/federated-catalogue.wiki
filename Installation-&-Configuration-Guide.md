@@ -73,8 +73,24 @@ action performs a live in-process switch.
 #### Trust frameworks and verification
 
 Verification is organised around **trust-framework bundles**. Enable a framework family by name (declared in the
-bundle's `framework.yaml`); per-framework verification config (trust anchor URL, etc.) lives in the bundle, not here.
+bundle's `framework.yaml`); per-framework verification config (trust anchor URL, etc.) lives in the bundle.
 Individual verification steps can be toggled independently.
+
+**Runtime overrides.** The external client identifiers of an already-registered bundle — compliance service URL,
+compliance path, API version, timeout, client implementation key, trust-anchor list URL — can be overridden at
+runtime without redeployment through the admin API:
+
+- `PATCH /admin/trust-frameworks/bundles/{bundleId}` with `application/merge-patch+json`. A property set to a value
+  overrides the YAML; a property set to JSON `null` clears the override; an omitted property leaves the existing
+  state untouched.
+- `DELETE /admin/trust-frameworks/bundles/{bundleId}` clears every persisted override for the bundle (idempotent).
+- `GET /admin/trust-frameworks` returns each bundle's `effectiveConfig` (values currently in use) and
+  `overriddenFields` (which of those values come from a persisted override vs. the YAML).
+
+The override precedence is **DB > bundle YAML > hard-coded default**, applied per call by
+`TrustFrameworkProfileResolver`. The filesystem overlay path (`FEDERATED_CATALOGUE_TRUST_FRAMEWORKS_OVERRIDE_PATH`)
+remains the right tool for bundle-shape changes (roles, ontology, validation type) and for shipping a new bundle.
+Both override mechanisms require the `ADMIN_ALL` role for admin-API writes.
 
 | Property                                                         | Description                                                                                               | Default value                                                                     |
 |------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
