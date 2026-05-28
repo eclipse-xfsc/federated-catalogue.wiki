@@ -21,10 +21,10 @@ Admin console URL (local stack): `http://key-server:8080/admin` — requires the
 
 The FC and the demo portal consume two role names from the `gaia-x` realm:
 
-| Role        | Purpose                                                                                                                                                                                                                            |
-|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `Ro-MU-CA`  | Catalogue user — can register, query, and manage assets through the API and demo portal.                                                                                                                                           |
-| `ADMIN_ALL` | Catalogue administrator — additionally has access to the admin dashboard endpoints (graph rebuild, backend switch, file-store inspection, trust-framework family/role/bundle-config toggles and overrides, schema-module toggles). |
+| Role        | Purpose                                                                                                                                                                                                                                  |
+|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Ro-MU-CA`  | Catalogue user — can register, query, and manage assets through the API and demo portal.                                                                                                                                                 |
+| `ADMIN_ALL` | Catalogue administrator — additionally has access to the admin dashboard endpoints (graph rebuild, backend switch, file-store inspection, trust-framework family/base-class/bundle-config toggles and overrides, schema-module toggles). |
 
 
 ### Onboarding a user
