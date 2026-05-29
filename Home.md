@@ -7,6 +7,6 @@
 - [Test Procedures and Results](https://github.com/eclipse-xfsc/federated-catalogue/wiki/FC-Test-Procedures-and-Results)
 - [Performance Tests](https://github.com/eclipse-xfsc/federated-catalogue/wiki/FC-Performance-Tests)
 - [Penetration Tests](https://github.com/eclipse-xfsc/federated-catalogue/wiki/FC-Penetration-Tests)
-- [EDC Connector Integration Approaches](https://github.com/eclipse-xfsc/federated-catalogue/wiki/XFCS-Federated-Catalogue-Integration-Approaches-with-the-EDC-Connector)
+- [EDC Connector Integration Approaches](https://github.com/eclipse-xfsc/federated-catalogue/wiki/XFSC-Federated-Catalogue-Integration-Approaches-with-the-EDC-Connector)
 - [Related Tools](https://github.com/eclipse-xfsc/federated-catalogue/wiki/Related-Tools)
 - [XFSC Catalogue Developers' Community Call Meetings](https://github.com/eclipse-xfsc/federated-catalogue/wiki/XFSC-Catalogue-Developers'-Community-Call-Meetings)

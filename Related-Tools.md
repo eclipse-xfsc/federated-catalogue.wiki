@@ -18,5 +18,6 @@ Tools that complement the XFSC Federated Catalogue. To propose additions, open a
 
 ## Community tools
 
-- **Self-Description-Creator** (Gaia-X 4 PLC-AAD project) — https://github.com/GAIA-X4PLC-AAD/self-description-creator (
-  outdated - for Gaia-X Tagus (VC1.1))
+- **Self-Description-Creator** (Gaia-X 4 PLC-AAD project) — https://github.com/GAIA-X4PLC-AAD/self-description-creator.
+  Note: this tool predates the Loire release and produces the superseded Gaia-X Tagus credential format (VC 1.1 with
+  LD-Proof), which the current Federated Catalogue rejects. It remains listed for historical interest.

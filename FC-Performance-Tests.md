@@ -1,7 +1,14 @@
-> **Note: Historical Baseline**
-> The performance data below was captured on a Neo4j-only graph store running Java 11 using Gatling, prior to the XFSC
-> era. The current federated-catalogue runs Spring Boot 3.5.7 on Java 21 with Fuseki as the default graph store. These
-> results are retained as a historical reference and have not been re-baselined against the current stack.
+> **⚠️ Historical baseline — not representative of the current stack**
+>
+> The performance numbers below were captured during the original GXFS-era implementation, on a stack that no longer
+> reflects the running system:
+>
+> - **Then:** Neo4j-only graph store, Java 11, on the pre-XFSC code line.
+> - **Now:** Fuseki as the default graph store, JDK and framework versions per the current `pom.xml` and Dockerfiles.
+    The verification pipeline, schema-module toggles, and admin layer added since are all unmeasured here.
+>
+> The figures are retained as historical reference only. Do **not** quote them as current performance characteristics.
+> Re-baselining against the current stack is tracked separately.
 
 We have the following performance requirements
 

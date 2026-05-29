@@ -46,6 +46,42 @@ regenerating it in Keycloak and updating the env file before restarting `fc-serv
 
 Keycloak Clients → federated-catalogue → Credentials tab
 
+### Per-environment realm files
+
+The repository ships three pre-configured realm exports, one per target environment:
+
+| Directory                  | Target environment |
+|----------------------------|--------------------|
+| `keycloak/realms/dev/`     | Local development  |
+| `keycloak/realms/staging/` | Staging            |
+| `keycloak/realms/prod/`    | Production         |
+
+The `KC_REALM_ENV` environment variable selects which one Keycloak imports at startup.
+Use the `dev/` realm only for local docker-compose runs; replace its placeholder secrets before promoting any realm
+export to a shared deployment.
+
+### Embedding the Keycloak Admin Console in the FC portal
+
+The FC demo portal embeds the Keycloak Admin Console in an iframe for the user-management page. By default, modern
+browsers block this through the `X-Frame-Options` header and the `Content-Security-Policy` `frame-ancestors` directive.
+To allow the embedding, relax both headers in the **`master`** *and* **`gaia-x`** realms (Realm Settings → Security
+Defenses, or directly in the realm JSON):
+
+| Header                  | Required change                                       |
+|-------------------------|-------------------------------------------------------|
+| `xFrameOptions`         | Remove (set to the empty string `""`).                |
+| `contentSecurityPolicy` | Add your portal origin to the `frame-ancestors` list. |
+
+The bundled realm files include preliminary values so the demo portal works out of the box; tighten these for
+production.
+
+### Admin Console URL override
+
+The demo portal auto-derives the Keycloak Admin Console URL from the catalogue's configured Keycloak server and realm.
+When Keycloak is reachable on a different hostname from the FC (for example, the FC talks to Keycloak in-cluster but the
+browser hits an ingress), set the explicit override property documented in
+the [Installation & Configuration Guide](Installation-&-Configuration-Guide).
+
 ## 2. Runtime health and observability
 
 The FC exposes the following Spring Actuator endpoints by default:
@@ -76,7 +112,6 @@ The FC supports two graph backends (Fuseki by default, Neo4j optionally), resolv
 The active backend can be switched at runtime via the admin dashboard's **Switch Backend** action — this performs an
 in-process driver swap and persists the choice as `graphstore.preferred.backend` so the next boot uses it.
 
-<!-- TODO: screenshot — Admin dashboard "Switch Backend" UI -->
 
 A pre-flight probe verifies reachability of the target backend before the switch is committed. If a backend is empty
 after a switch, use the `/actuator/graph-rebuild` endpoint (or the dashboard's rebuild action) to repopulate it from the
