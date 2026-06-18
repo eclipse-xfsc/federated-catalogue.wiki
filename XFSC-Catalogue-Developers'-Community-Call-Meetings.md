@@ -1,3 +1,25 @@
+# 2026-06-18
+* What's the state?
+  * Closed Pull Requests
+    * Research regarding Provenance attributes worked out more broadly
+    * Fuseki and Neo4j both implemented, live graph backend switch possible
+      * call from ECO to completely remove Neo4j hasn't happened yet, so it's still implemented
+    * Dependency upgrades
+      * Depandabot issue regarding springboot 4 is still open, but updating leads to breaking changes
+    * remaining "role" class to "baseClass"
+    * updating fuseki image to community build 5.5 to support correct SPARQL* syntax
+    * making Keycloak realm name configurable to lose hard-coded link to Gaia-X
+    * aligned GXDCH compliance with live DCH
+    * fixed various issues arising when testing on QA instance
+* AOB
+  * DCM / FCE QA process will start now
+    * msg hopes for direct communication with them during the QA
+  * FACIS Connect Report:
+    * Topic relevant, but we also need to get the technology to use in industry
+    * Need for communication and working together to tackle big challenges
+    * How can we get a better picture of the full roadmap? Ask ECO/FACIS to join this call?
+    * How can we get the catalogue enhancements "out to the world"? Possibly a Tech Session in an upcoming FACIS Connect?
+
 # 2026-05-21
 * What's the state?
   * New members
