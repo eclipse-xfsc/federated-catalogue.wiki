@@ -1,3 +1,21 @@
+# 2026-07-02
+
+* What's the state?
+  * Open Pull Requests
+    * [Local dev setup fix](https://github.com/eclipse-xfsc/federated-catalogue/pull/150#top) #150 commented – need more technical expertise to fully judge it
+    * dependency bumps
+      * #105 and #106 are related to Neo4j: If the Neo4j dependency has actually been removed, as discussed earlier, will we be able to close (i.e., ignore) these pull requests?
+      * [#151](https://github.com/eclipse-xfsc/federated-catalogue/pull/151) affects not the codebase but the [actions](https://github.com/eclipse-xfsc/federated-catalogue/actions). To be checked whether this dependency bump affects the actions we are using.
+* AOB
+  * DCM / FCE QA process now started; Fraunhofer and others were contracted
+    * official communication between QA team and implementation contractors only via PMO (Eco)
+    * other communication will continue in this community.
+  * [Tractus-X days](https://arena2036.de/en/reader/sixth-eclipse-tractus-x-community-days/) going on; multiple members of this community (msg, coac, Fraunhofer) are interested in finding out how the XFSC Catalogue might complement Tractus-X
+  * On what TRL is the catalogue? Candidates are:
+    * TRL 6: System/subsystem model or prototype demonstration in a relevant environment.
+    * TRL 7: System prototype demonstration in an operational environment. (Has it ever actually been used in an _operational_ environment?)
+  * Manufacturing-X (Community Dialog took place today) is aiming at reaching out to other related initiatives in the context of the Neuausrichtung der Plattform Industrie 4.0
+
 # 2026-06-18
 * What's the state?
   * Closed Pull Requests
