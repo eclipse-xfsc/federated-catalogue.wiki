@@ -1,17 +1,20 @@
 # 2026-07-16
 
 * What's the state?
+  * New members
+  * Open issues
+    * msg is motivated to fix #150 – they will check with eco w.r.t. code freeze / FCE QA whether it's fine to address right now (in the interest of the community)
+  * New issues
   * Open Pull Requests
-    * [Local dev setup fix](https://github.com/eclipse-xfsc/federated-catalogue/pull/150#top) #150 commented – need more technical expertise to fully judge it
-    * dependency bumps
-      * #105 and #106 are related to Neo4j: If the Neo4j dependency has actually been removed, as discussed earlier, will we be able to close (i.e., ignore) these pull requests?
-      * [#151](https://github.com/eclipse-xfsc/federated-catalogue/pull/151) affects not the codebase but the [actions](https://github.com/eclipse-xfsc/federated-catalogue/actions). To be checked whether this dependency bump affects the actions we are using.
+  * Closed Pull Requests
 * AOB
   * new FACIS tenders:
     * [FAP PCI](https://www.dtvp.de/Satellite/public/company/project/CXP4YMEMXTE/de/overview?21)
     * [Zero Trust Demonstrator](https://www.dtvp.de/Satellite/public/company/project/CXP4YMEMXTF/de/overview?24)
   * Christoph [proposed a FAP](https://www.facis.eu/vote-propose-faps/) "Connector↔Catalog", which eco will publish for voting soon ([raw input](https://fraunhofer-my.sharepoint.com/:w:/g/personal/paul_moosmann_fit_fraunhofer_de/IQCg3AsFQbhyQLqLUiuhzMnuARFyDiot-FFXvq-OssKRPz0?e=eUQzdl))
-  * DCM / FCE QA in progress
+  * See also the [FACIS proof of concept lab](https://www.facis.eu/join-facis-lab/#jointhelab)
+  * FAP DCM / FCE QA in progress
+  * We'll keep the next meeting scheduled for 2026-07-30
 
 # 2026-07-02
 
