@@ -1,3 +1,6 @@
+# 2026-07-30
+no meeting
+
 # 2026-07-16
 
 * What's the state?
