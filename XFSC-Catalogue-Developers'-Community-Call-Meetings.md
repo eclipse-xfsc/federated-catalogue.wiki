@@ -1,4 +1,19 @@
+# 2026-08-13
+
+* What's the state?
+  * New members
+  * Open issues
+    * msg is motivated to fix #150 – they will check with eco w.r.t. code freeze / FCE QA whether it's fine to address right now (in the interest of the community)
+  * New issues
+  * Open Pull Requests
+  * Closed Pull Requests
+* AOB
+  * Potential use of XFSC Catalogue in Construct-X; planning to introduce DCP
+  * ReDriveS project also uses XFSC Catalogue: recycling of electrical powertrains
+  * FAP DCM / FCE [QA](https://github.com/eclipse-xfsc/federated-catalogue/pull/152) done with a few minor issues
+
 # 2026-07-30
+
 no meeting
 
 # 2026-07-16
