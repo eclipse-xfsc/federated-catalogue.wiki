@@ -4,11 +4,15 @@
   * New members
   * Open issues
   * New issues
+    * #155 [Participant Admin / Participant User Admin roles can't manage participants other than their own](https://github.com/eclipse-xfsc/federated-catalogue/pull/155)
   * Open Pull Requests
   * Closed Pull Requests
     * merged (in the course of the ongoing FCE QA, where ~85% of the open issues have been fixed by msg – rest to be ready until 2026-10-08; then, a content-oriented summary will be discussed in this call): [#153](https://github.com/eclipse-xfsc/federated-catalogue/pull/153), [#156](https://github.com/eclipse-xfsc/federated-catalogue/pull/156), [#157](https://github.com/eclipse-xfsc/federated-catalogue/pull/157), [#159](https://github.com/eclipse-xfsc/federated-catalogue/pull/159), [#161](https://github.com/eclipse-xfsc/federated-catalogue/pull/161), [#162](https://github.com/eclipse-xfsc/federated-catalogue/pull/162), [#163](https://github.com/eclipse-xfsc/federated-catalogue/pull/163), [#164](https://github.com/eclipse-xfsc/federated-catalogue/pull/164), [#165](https://github.com/eclipse-xfsc/federated-catalogue/pull/165), [#167](https://github.com/eclipse-xfsc/federated-catalogue/pull/167), [#168](https://github.com/eclipse-xfsc/federated-catalogue/pull/168), [#169](https://github.com/eclipse-xfsc/federated-catalogue/pull/169), [#173](https://github.com/eclipse-xfsc/federated-catalogue/pull/173), [#174](https://github.com/eclipse-xfsc/federated-catalogue/pull/174), [#175](https://github.com/eclipse-xfsc/federated-catalogue/pull/175)
 * AOB
   * Versioning policy? In other words, are we ready to release v2.0? Is there a coherent policy across XFSC? – msg will check with tech lead.
+  * coac, msg and Fraunhofer expressed interest in upcoming research efforts around digital identities (EUDI Wallet).
+    * [Catena-X is launching a new, related expert group.](https://catena-x.net/news/apply-now-expert-group-self-sovereign-identity-ssi-digital-identity/)
+  * upcoming event: 📢 [FACIS DevOps & Deployment Hackathon](https://www.facis.eu/event/deployment-devops-hackathon-10-26/) – Frankfurt, 14-15 October.
 
 # 2026-08-13
 
