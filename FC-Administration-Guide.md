@@ -147,14 +147,18 @@ The chart version is **derived from the Git release tag** by the publishing work
 |-------------------------------------|-----------------------------------|
 | `v2.1.0`                            | `2.1.0-helm`                      |
 | `v2.1.0-rc.1`                       | `2.1.0-rc.1.helm`                 |
-| non-SemVer, e.g. `qa-ready-2026-…`  | `0.0.0-qa-ready-2026-….helm`      |
+| non-SemVer                          | none — the job fails              |
 
-Tag releases with SemVer (`vX.Y.Z`). A non-SemVer tag still publishes, but pins the chart to `0.0.0`, which makes
-version ordering meaningless for consumers.
+Tag releases with SemVer (`vX.Y.Z`). This is required, not advisory: a non-SemVer tag aborts the publishing job, and
+no chart is published.
 
 > **Container images do not come from Harbor.** The images referenced by the chart are published to GHCR (see the
 > component table above) and are public. The image repositories that exist under the same Harbor `catalogue` project
 > are legacy and are not kept in step with releases — do not pull application images from there.
+
+> **Older `sha-` tags may carry GPL-3.0 content.** `fc-service-server` images built before Neo4j Graph Data Science
+> was removed contain it, and must not be used in production or redistributed. `latest` and `main` are unaffected.
+> See `NOTICE.md` in the repository.
 
 Minimum operator checklist before promoting to a shared environment:
 
