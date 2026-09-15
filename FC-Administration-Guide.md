@@ -119,9 +119,42 @@ metadata store.
 
 ## 4. Production deployment (Helm)
 
-The official Helm chart is at [
+The chart source is at [
 `deployment/helm/fc-service`](https://github.com/eclipse-xfsc/federated-catalogue/tree/main/deployment/helm/fc-service).
 See its `README.md` for the values reference.
+
+### Where the published chart lives
+
+Release builds package the chart and push it as an OCI artifact to the XFSC Harbor registry, into the **public**
+`catalogue` project. No `helm registry login` is needed to pull it:
+
+```bash
+# inspect what is published
+helm show chart oci://node-654e3bca7fbeeed18f81d7c7.ps-xaas.io/catalogue/fc-service --version <chart-version>
+
+# install straight from the registry
+helm upgrade --install fc-service \
+  oci://node-654e3bca7fbeeed18f81d7c7.ps-xaas.io/catalogue/fc-service \
+  --version <chart-version> \
+  -n federated-catalogue -f values.yaml \
+  --server-side=true --force-conflicts
+```
+
+The chart version is **derived from the Git release tag** by the publishing workflow and overwrites whatever
+`version:` stands in `Chart.yaml`. `appVersion:` is *not* rewritten and stays a manual field.
+
+| Release tag                         | Published chart version           |
+|-------------------------------------|-----------------------------------|
+| `v2.1.0`                            | `2.1.0-helm`                      |
+| `v2.1.0-rc.1`                       | `2.1.0-rc.1.helm`                 |
+| non-SemVer, e.g. `qa-ready-2026-…`  | `0.0.0-qa-ready-2026-….helm`      |
+
+Tag releases with SemVer (`vX.Y.Z`). A non-SemVer tag still publishes, but pins the chart to `0.0.0`, which makes
+version ordering meaningless for consumers.
+
+> **Container images do not come from Harbor.** The images referenced by the chart are published to GHCR (see the
+> component table above) and are public. The image repositories that exist under the same Harbor `catalogue` project
+> are legacy and are not kept in step with releases — do not pull application images from there.
 
 Minimum operator checklist before promoting to a shared environment:
 

@@ -13,9 +13,11 @@ secrets or equivalent.
 ![image](uploads/1be927b02c823e642e8d3962696c552b/image.png)
 
 Deployment manifests live under [
-`/deployment`](https://github.com/eclipse-xfsc/federated-catalogue/tree/main/deployment); the Helm chart is at
-`deployment/helm/fc-service`. For local development, the `docker/dev.sh` script wraps a docker-compose stack —
-see [Build & Test Procedures](Build-&-Test-Procedures).
+`/deployment`](https://github.com/eclipse-xfsc/federated-catalogue/tree/main/deployment); the Helm chart source is at
+`deployment/helm/fc-service`. Released charts are published as OCI artifacts to the public Harbor `catalogue` project —
+see [Production deployment (Helm)](FC-Administration-Guide#4-production-deployment-helm) for the registry reference and
+how chart versions are derived from release tags. For local development, the `docker/dev.sh` script wraps a
+docker-compose stack — see [Build & Test Procedures](Build-&-Test-Procedures).
 
 The Catalogue is composed of one or more FC Server instances and a Store layer: Metadata Store (PostgreSQL), Graph
 Store (Fuseki *by default*, or Neo4j), and Content Store (FileSystem for the original VPs and assets). The Store layer
