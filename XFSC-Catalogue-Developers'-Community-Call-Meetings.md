@@ -1,3 +1,19 @@
+# 2026-10-08
+
+* What's the state?
+  * New members
+  * Open issues
+  * New issues
+  * Open Pull Requests
+  * Closed Pull Requests
+  * AOB
+    * msg development has been accepted. Further improvements will be addressed soon, hopefully.
+    * Construct-X modifies the catalogue and plans to commit the results back. The implementation plan can be found here:
+       https://github.com/project-construct-x/federated-catalogue/blob/dev/docs/construct-x-implementation-plan.md.
+    * Expect multiple PRs in the future.
+    * Tractus-X EDC-FC integration is already in discussion at Construct-X
+
+
 # 2026-09-10
 
 * What's the state?
