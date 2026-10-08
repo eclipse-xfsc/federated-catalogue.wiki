@@ -4,7 +4,9 @@
   * New members
   * Open issues
   * New issues
+    * failing security scan https://github.com/eclipse-xfsc/federated-catalogue/actions/runs/36795286398/job/110158931661
   * Open Pull Requests
+    #178, #179 still open, wait for a release tag
   * Closed Pull Requests
   * AOB
     * msg development has been accepted. Further improvements will be addressed soon, hopefully.
@@ -12,6 +14,8 @@
        https://github.com/project-construct-x/federated-catalogue/blob/dev/docs/construct-x-implementation-plan.md.
     * Expect multiple PRs in the future.
     * Tractus-X EDC-FC integration is already in discussion at Construct-X
+    * FACIS will not accept any new FAPs any more, i.e., our proposed catalogue-connector FAP will not be realized.
+    * Christoph will ask the PMO for setting a release tag `v2.0.0`.
 
 
 # 2026-09-10
