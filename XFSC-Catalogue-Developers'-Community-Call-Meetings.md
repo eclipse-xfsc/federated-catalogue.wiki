@@ -1,3 +1,25 @@
+# 2026-11-05
+
+* What's the state?
+  * New members
+  * Open issues
+  * New issues
+    * failing security scan https://github.com/eclipse-xfsc/federated-catalogue/actions/runs/36795286398/job/110158931661
+    * failing license scan workflow https://github.com/eclipse-xfsc/federated-catalogue/actions/runs/36795134730, needs approval by Eclipse IP team
+  * Open Pull Requests
+    #178, #179 still open, wait for a release tag
+  * Closed Pull Requests
+* AOB
+
+# 2026-10-22
+
+* AoB
+  * Release: asked FACIS PMO to approach Eclipse to acknowledge licenses of certain dependencies (jquery-ui etc.) as "open source"
+  * BMDS tender (deadline extended to 11 Nov): Data Spaces Hub Germany (successor of former Gaia-X Hub Germany)
+  * Plans in Construct-X (for details see implementation plan linked from 2026-10-08 minutes):
+    * Loosening dependencies on Keycloak, towards credentials-based login
+    * DCP for M2M communication
+
 # 2026-10-08
 
 * What's the state?
@@ -9,15 +31,14 @@
   * Open Pull Requests
     #178, #179 still open, wait for a release tag
   * Closed Pull Requests
-  * AOB
-    * msg development has been accepted. Further improvements will be addressed soon, hopefully.
-    * Construct-X modifies the catalogue and plans to commit the results back. The implementation plan can be found here:
-       https://github.com/project-construct-x/federated-catalogue/blob/dev/docs/construct-x-implementation-plan.md.
-    * Expect multiple PRs in the future.
-    * Tractus-X EDC-FC integration is already in discussion at Construct-X
-    * FACIS will not accept any new FAPs any more, i.e., our proposed catalogue-connector FAP will not be realized.
-    * Christoph will ask the PMO for setting a release tag `v2.0.0`.
-
+* AOB
+  * msg development has been accepted. Further improvements will be addressed soon, hopefully.
+  * Construct-X modifies the catalogue and plans to commit the results back. The implementation plan can be found here:
+     https://github.com/project-construct-x/federated-catalogue/blob/dev/docs/construct-x-implementation-plan.md.
+  * Expect multiple PRs in the future.
+  * Tractus-X EDC-FC integration is already in discussion at Construct-X
+  * FACIS will not accept any new FAPs any more, i.e., our proposed catalogue-connector FAP will not be realized.
+  * Christoph will ask the PMO for setting a release tag `v2.0.0`.
 
 # 2026-09-10
 
