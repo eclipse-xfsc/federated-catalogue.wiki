@@ -1,4 +1,4 @@
-# 2026-11-05
+# 2026-11-19
 
 * What's the state?
   * New members
