@@ -4,10 +4,7 @@
   * New members
   * Open issues
   * New issues
-    * failing security scan https://github.com/eclipse-xfsc/federated-catalogue/actions/runs/36795286398/job/110158931661
-    * failing license scan workflow https://github.com/eclipse-xfsc/federated-catalogue/actions/runs/36795134730, needs approval by Eclipse IP team
   * Open Pull Requests
-    #178, #179 still open, wait for a release tag
   * Closed Pull Requests
 * AOB
 
