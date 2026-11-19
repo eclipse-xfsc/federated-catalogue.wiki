@@ -1,9 +1,19 @@
 # 2026-11-19
 
 * What's the state?
-  * New members
+  * New members: Construct-X members introduced by Materna
+    * Junda Huang (Uni Wuppertal), has extended DCAT
+    * Martin Heß (planen bauen 4.0), leading federated catalogue development in Construct-X
+    * Julian Keller (planen bauen 4.0)
+    * Sven Zentgraf (Ruhr-Uni Bochum), dealing with semantics
   * Open issues
   * New issues
+    * In what regard is the XFSC Catalogue "federated"? – So far it's been "the" (central) catalogue of a federation, but the independent [Decentralized Catalogue Management](https://github.com/eclipse-xfsc/facis-fap-decentralized-catalogue-management) enables exchanging data between multiple instances of the XFSC and other catalogues.
+    * Is it possible to query the metadata as plain RDF rather than RDF-star?  (Should work; queries without RDF-star syntax simply query the default graph that contains the metadata of all assets.)
+    * How to query DCAT metadata (also on the _schema_ level)?
+      * Currently, the XFSC Catalogue stores ontologies separately from the metadata that are their _instances_
+      * Construct-X extends DCAT towards a ConstructDCAT-AP application profile, with domain-specific constraints (like DCAT-AP) and domain-specific vocabulary (e.g., subclasses of `dcat:Dataset`), like e.g. mobilityDCAT-AP.
+    * In the long run, Construct-X also wants to query the _content_ of catalogued datasets if permitted (if these datasets are in RDF).
   * Open Pull Requests
   * Closed Pull Requests
 * AOB
