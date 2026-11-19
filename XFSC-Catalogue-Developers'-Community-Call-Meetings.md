@@ -9,11 +9,12 @@
   * Open issues
   * New issues
     * In what regard is the XFSC Catalogue "federated"? – So far it's been "the" (central) catalogue of a federation, but the independent [Decentralized Catalogue Management](https://github.com/eclipse-xfsc/facis-fap-decentralized-catalogue-management) enables exchanging data between multiple instances of the XFSC and other catalogues.
-    * Is it possible to query the metadata as plain RDF rather than RDF-star?  (Should work; queries without RDF-star syntax simply query the default graph that contains the metadata of all assets.)
+    * Is it possible to query the metadata as plain RDF rather than RDF-star?  ([Should work](https://www.google.com/search?q=can+you+query+a+graph+both+in+rdf-star+and+in+plain+rdf&rlz=1C1GCEA_enDE1055DE1055&oq=can+you+query+a+graph+both+in+rdf-star+and+in+plain+rdf&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQABjvBTIHCAIQABjvBTIHCAMQABjvBTIHCAQQABjvBdIBCTExODcxajBqN6gCALACAA&sourceid=chrome&source=chrome.ob&ie=UTF-8); queries without RDF-star syntax simply query the default graph that contains the metadata of all assets – however, the latest XFSC Catalogue _might_ store imported credentials only in the way "this credential says <statement>", rather than storing the statement itself directly in the RDF graph.)
     * How to query DCAT metadata (also on the _schema_ level)?
       * Currently, the XFSC Catalogue stores ontologies separately from the metadata that are their _instances_
       * Construct-X extends DCAT towards a ConstructDCAT-AP application profile, with domain-specific constraints (like DCAT-AP) and domain-specific vocabulary (e.g., subclasses of `dcat:Dataset`), like e.g. mobilityDCAT-AP.
     * In the long run, Construct-X also wants to query the _content_ of catalogued datasets if permitted (if these datasets are in RDF).
+    * Revalidation seems to have a bug.
   * Open Pull Requests
   * Closed Pull Requests
 * AOB
