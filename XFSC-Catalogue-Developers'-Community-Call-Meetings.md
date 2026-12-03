@@ -1,3 +1,20 @@
+# 2026-12-03
+
+* What's the state?
+  * New members
+    * Sebastian Schröder (Liebherr), working on connectors in Construct-X
+  * Open issues
+  * New issues
+  * Open Pull Requests
+  * Closed Pull Requests
+* AOB
+  * Catching up with Simpl:
+    * [Former repository is deprecated](https://code.europa.eu/groups/simpl/simpl-open/development); there's a new one "[catalogue-be](https://code.europa.eu/simpl/simpl-open/integration/resource-discovery/resource-catalogue/federated-catalogue/catalogue-be)".
+    * [The DSSC Toolbox entry is not particularly specific](https://blueprint.dssc.eu/?pane=tools&tool=simpl-open-catalogue&tool-details=simpl-open-catalogue)
+    * High-level [release announcements](https://simpl-programme.ec.europa.eu/development/development-status/simpl-open-roadmap-items-innsbruck-5.0) and [presentations](https://coe-dsc.nl/wp-content/uploads/2026/04/Ana-Ferer-180326_Simpl_DataSharingFestival.pdf) mention progress in the catalogue area.
+    * They didn't pick up FCE but continued forking an older state of ours, but then duplicated some of our efforts such as removing Neo4j.  Renewed the invitation to interact by [opening an issue there](https://code.europa.eu/simpl/simpl-open/integration/resource-discovery/resource-catalogue/federated-catalogue/catalogue-be/-/work_items/2).
+  * exchange on AI-supported ontology engineering; Paul Moosmann presented https://github.com/Fraunhofer-FIT-DSAI/LITMO
+
 # 2026-11-19
 
 * What's the state?
