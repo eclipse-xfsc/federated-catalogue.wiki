@@ -13,7 +13,7 @@
     * [The DSSC Toolbox entry is not particularly specific](https://blueprint.dssc.eu/?pane=tools&tool=simpl-open-catalogue&tool-details=simpl-open-catalogue)
     * High-level [release announcements](https://simpl-programme.ec.europa.eu/development/development-status/simpl-open-roadmap-items-innsbruck-5.0) and [presentations](https://coe-dsc.nl/wp-content/uploads/2026/04/Ana-Ferer-180326_Simpl_DataSharingFestival.pdf) mention progress in the catalogue area.
     * They didn't pick up FCE but continued forking an older state of ours, but then duplicated some of our efforts such as removing Neo4j.  Renewed the invitation to interact by [opening an issue there](https://code.europa.eu/simpl/simpl-open/integration/resource-discovery/resource-catalogue/federated-catalogue/catalogue-be/-/work_items/2).
-  * exchange on AI-supported ontology engineering; Paul Moosmann presented https://github.com/Fraunhofer-FIT-DSAI/LITMO
+  * exchange on AI-supported ontology engineering; Paul Moosmann presented https://github.com/Fraunhofer-FIT-DSAI/LITMO; Sven Zentgraf presented https://github.com/TC131425/ontolens.
 
 # 2026-11-19
 
