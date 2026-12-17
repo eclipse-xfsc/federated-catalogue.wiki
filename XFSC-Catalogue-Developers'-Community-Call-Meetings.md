@@ -1,3 +1,15 @@
+# 2026-12-17
+
+* What's the state?
+  * New members
+  * Open issues
+  * New issues
+  * Open Pull Requests
+  * Closed Pull Requests
+* AOB
+  * Simpl catalogue-be fork [will get back to us](https://code.europa.eu/simpl/simpl-open/integration/resource-discovery/resource-catalogue/federated-catalogue/catalogue-be/-/work_items?sort=created_date&state=opened&first_page_size=20&show=eyJpaWQiOiIyIiwiZnVsbF9wYXRoIjoic2ltcGwvc2ltcGwtb3Blbi9pbnRlZ3JhdGlvbi9yZXNvdXJjZS1kaXNjb3ZlcnkvcmVzb3VyY2UtY2F0YWxvZ3VlL2ZlZGVyYXRlZC1jYXRhbG9ndWUvY2F0YWxvZ3VlLWJlIiwiaWQiOjM3NjMyfQ%3D%3D)
+  * next call on 2027-01-14
+
 # 2026-12-03
 
 * What's the state?
